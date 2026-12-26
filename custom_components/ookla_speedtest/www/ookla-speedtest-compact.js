@@ -13,6 +13,7 @@
  */
 
 import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
+import { cardLanguage, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
 
 class OoklaSpeedtestCompact extends HTMLElement {
   constructor() {
@@ -49,6 +50,7 @@ class OoklaSpeedtestCompact extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this.isConnected && this._language !== cardLanguage(hass)) this.render();
     this.updateCard();
   }
 
@@ -140,15 +142,18 @@ class OoklaSpeedtestCompact extends HTMLElement {
       btn.textContent = '...';
       setTimeout(() => {
         btn.classList.remove('running');
-        btn.textContent = 'GO';
+        btn.textContent = translate(this._hass, 'go');
       }, 5000);
     }
   }
 
   render() {
-    if (this.shadowRoot.innerHTML !== '') return; // Prevent re-rendering loop if already rendered
+    const language = cardLanguage(this._hass);
+    if (this.shadowRoot.innerHTML !== '' && this._language === language) return; // Prevent re-rendering loop if already rendered
+    this._language = language;
 
-    const labels = this._config.labels || { download: 'Download', upload: 'Upload', ping: 'Ping' };
+    const t = key => translate(this._hass, key);
+    const labels = translateLabels(this._hass, this._config.labels);
     
     this.shadowRoot.innerHTML = `
       <style>
@@ -332,23 +337,23 @@ class OoklaSpeedtestCompact extends HTMLElement {
       </style>
 
       <div class="card">
-        <button class="action-button">GO</button>
+        <button class="action-button">${t('go')}</button>
         <div class="stats-container">
           <div class="stats">
             <div class="stat stat-dl" title="${labels.download}">
               <span class="stat-icon">⬇</span>
               <span class="stat-value dl-value">--</span>
-              <span class="stat-unit">Mbps</span>
+              <span class="stat-unit">${t('mbps')}</span>
             </div>
             <div class="stat stat-ul" title="${labels.upload}">
               <span class="stat-icon">⬆</span>
               <span class="stat-value ul-value">--</span>
-              <span class="stat-unit">Mbps</span>
+              <span class="stat-unit">${t('mbps')}</span>
             </div>
             <div class="stat stat-ping" title="${labels.ping}">
               <span class="stat-icon">⏱</span>
               <span class="stat-value ping-value">--</span>
-              <span class="stat-unit">ms</span>
+              <span class="stat-unit">${t('ms')}</span>
             </div>
           </div>
         </div>

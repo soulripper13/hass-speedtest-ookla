@@ -32,7 +32,11 @@ CARDS = [
     "ookla-speedtest-card-simple.js",
 ]
 
-CARD_ASSETS = [*CARDS, "ookla-speedtest-card-utils.js"]
+CARD_ASSETS = [
+    *CARDS,
+    "ookla-speedtest-card-utils.js",
+    "ookla-speedtest-card-i18n.js",
+]
 
 WWW_SOURCE_DIR = Path(__file__).parent / "www"
 

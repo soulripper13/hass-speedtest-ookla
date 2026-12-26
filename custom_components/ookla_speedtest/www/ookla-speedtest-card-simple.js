@@ -12,6 +12,7 @@
  */
 
 import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
+import { cardLanguage, formatNumber, translate } from './ookla-speedtest-card-i18n.js?v=3.0.5';
 
 class OoklaSpeedtestCardSimple extends HTMLElement {
   constructor() {
@@ -37,11 +38,8 @@ class OoklaSpeedtestCardSimple extends HTMLElement {
   }
 
   set hass(hass) {
-    if (!this._hass && hass) {
-      this._hass = hass;
-      this.update();
-    }
     this._hass = hass;
+    if (this._language !== cardLanguage(hass)) this.render();
     this.update();
   }
 
@@ -90,12 +88,14 @@ class OoklaSpeedtestCardSimple extends HTMLElement {
     const ulValid = upload && upload.state !== 'unknown' && upload.state !== 'unavailable';
     const pingValid = ping && ping.state !== 'unknown' && ping.state !== 'unavailable';
 
-    if (dlEl) dlEl.textContent = dlValid ? download.state + ' Mbps' : '--';
-    if (ulEl) ulEl.textContent = ulValid ? upload.state + ' Mbps' : '--';
-    if (pingEl) pingEl.textContent = pingValid ? ping.state + ' ms' : '--';
+    if (dlEl) dlEl.textContent = dlValid ? `${formatNumber(this._hass, download.state)} ${translate(this._hass, 'mbps')}` : '--';
+    if (ulEl) ulEl.textContent = ulValid ? `${formatNumber(this._hass, upload.state)} ${translate(this._hass, 'mbps')}` : '--';
+    if (pingEl) pingEl.textContent = pingValid ? `${formatNumber(this._hass, ping.state)} ${translate(this._hass, 'ms')}` : '--';
   }
 
   render() {
+    this._language = cardLanguage(this._hass);
+    const t = key => translate(this._hass, key);
     this.shadowRoot.innerHTML = `
       <style>
         :host {
@@ -154,11 +154,11 @@ class OoklaSpeedtestCardSimple extends HTMLElement {
         .btn:hover { opacity: 0.9; transform: scale(1.02); }
       </style>
       <div class="card">
-        <div class="title">🌐 Speedtest</div>
-        <div class="row"><span>⬇ Download:</span> <span class="dl">--</span></div>
-        <div class="row"><span>⬆ Upload:</span> <span class="ul">--</span></div>
-        <div class="row"><span>⏱ Ping:</span> <span class="ping">--</span></div>
-        <button class="btn">GO</button>
+        <div class="title">🌐 ${t('title')}</div>
+        <div class="row"><span>⬇ ${t('download')}:</span> <span class="dl">--</span></div>
+        <div class="row"><span>⬆ ${t('upload')}:</span> <span class="ul">--</span></div>
+        <div class="row"><span>⏱ ${t('ping')}:</span> <span class="ping">--</span></div>
+        <button class="btn">${t('go')}</button>
       </div>
     `;
 
@@ -174,8 +174,8 @@ class OoklaSpeedtestCardSimple extends HTMLElement {
             this._config?.entities?.upload ||
             'sensor.ookla_speedtest_download';
           this._hass.callService('ookla_speedtest', 'run_speedtest', { entity_id: entityId });
-          btn.textContent = 'Testing...';
-          setTimeout(() => btn.textContent = 'GO', 3000);
+          btn.textContent = translate(this._hass, 'testing');
+          setTimeout(() => btn.textContent = translate(this._hass, 'go'), 3000);
         }
       });
     }

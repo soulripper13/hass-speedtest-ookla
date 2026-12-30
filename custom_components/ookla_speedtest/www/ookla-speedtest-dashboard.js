@@ -12,6 +12,7 @@
  */
 
 import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
+import { cardLanguage, formatNumber, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
 
 class OoklaSpeedtestDashboard extends HTMLElement {
   constructor() {
@@ -115,6 +116,7 @@ class OoklaSpeedtestDashboard extends HTMLElement {
     this._hass = hass;
 
     if (hass && oldHass !== hass) {
+      if (this.isConnected && this._language !== cardLanguage(hass)) this.render();
       this.updateCard();
       // Fetch history data periodically (every 5 minutes)
       if (!this._historyUpdateInterval) {
@@ -258,12 +260,14 @@ class OoklaSpeedtestDashboard extends HTMLElement {
     if (!this._hass) return;
 
     const e = this._config.entities;
+    const mbps = ` ${translate(this._hass, 'mbps')}`;
+    const ms = ` ${translate(this._hass, 'ms')}`;
 
     // Main Metrics
-    this._updateMetricValue('.metric-dl', e.download, ' Mbps', true);
-    this._updateMetricValue('.metric-ul', e.upload, ' Mbps', true);
-    this._updateMetricValue('.metric-ping', e.ping, ' ms');
-    this._updateMetricValue('.metric-jitter', e.jitter, ' ms');
+    this._updateMetricValue('.metric-dl', e.download, mbps, true);
+    this._updateMetricValue('.metric-ul', e.upload, mbps, true);
+    this._updateMetricValue('.metric-ping', e.ping, ms);
+    this._updateMetricValue('.metric-jitter', e.jitter, ms);
 
     // Update gauges if enabled
     if (this._config.show_gauges) {
@@ -284,11 +288,11 @@ class OoklaSpeedtestDashboard extends HTMLElement {
 
     // Optional Metrics
     const optionalFields = [
-      { key: 'ping_min', suffix: ' ms' }, { key: 'ping_max', suffix: ' ms' },
-      { key: 'dl_ping', suffix: ' ms' }, { key: 'dl_ping_min', suffix: ' ms' }, { key: 'dl_ping_max', suffix: ' ms' },
-      { key: 'ul_ping', suffix: ' ms' }, { key: 'ul_ping_min', suffix: ' ms' }, { key: 'ul_ping_max', suffix: ' ms' },
+      { key: 'ping_min', suffix: ms }, { key: 'ping_max', suffix: ms },
+      { key: 'dl_ping', suffix: ms }, { key: 'dl_ping_min', suffix: ms }, { key: 'dl_ping_max', suffix: ms },
+      { key: 'ul_ping', suffix: ms }, { key: 'ul_ping_min', suffix: ms }, { key: 'ul_ping_max', suffix: ms },
       { key: 'dl_compliance', suffix: '%' }, { key: 'ul_compliance', suffix: '%' },
-      { key: 'dl_jitter', suffix: ' ms' }, { key: 'ul_jitter', suffix: ' ms' }
+      { key: 'dl_jitter', suffix: ms }, { key: 'ul_jitter', suffix: ms }
     ];
 
     optionalFields.forEach(field => {
@@ -297,14 +301,14 @@ class OoklaSpeedtestDashboard extends HTMLElement {
       if (el) {
         const state = this._getState(entityId);
         const valueEl = el.querySelector('.value');
-        if (valueEl) valueEl.textContent = (state !== null ? state : '--') + field.suffix;
+        if (valueEl) valueEl.textContent = (state !== null ? formatNumber(this._hass, state) : '--') + field.suffix;
         el.style.display = (entityId && this._hass.states[entityId]) ? 'block' : 'none';
       }
     });
 
     // ISP and server
-    this.shadowRoot.querySelector('.isp-name')?.setAttribute('data-text', this._getState(e.isp) || 'Unknown ISP');
-    this.shadowRoot.querySelector('.server-name')?.setAttribute('data-text', this._getState(e.server) || 'Unknown Server');
+    this.shadowRoot.querySelector('.isp-name')?.setAttribute('data-text', this._getState(e.isp) || translate(this._hass, 'unknown_isp'));
+    this.shadowRoot.querySelector('.server-name')?.setAttribute('data-text', this._getState(e.server) || translate(this._hass, 'unknown_server'));
 
     // Last test
     const lastTestEl = this.shadowRoot.querySelector('.last-test');
@@ -336,7 +340,7 @@ class OoklaSpeedtestDashboard extends HTMLElement {
         const num = parseFloat(val);
         val = !isNaN(num) ? Math.round(num) : val;
       }
-      el.setAttribute('data-val', val + suffix);
+      el.setAttribute('data-val', formatNumber(this._hass, val) + suffix);
     } else {
       el.setAttribute('data-val', '--' + suffix);
     }
@@ -379,7 +383,7 @@ class OoklaSpeedtestDashboard extends HTMLElement {
 
       // Need at least 1 data point to draw
       if (data.length === 0) {
-        svg.innerHTML = '<text x="50" y="20" text-anchor="middle" fill="#64748b" font-size="8">No data</text>';
+        svg.innerHTML = `<text x="50" y="20" text-anchor="middle" fill="#64748b" font-size="8">${translate(this._hass, 'no_data')}</text>`;
         return;
       }
 
@@ -445,14 +449,14 @@ class OoklaSpeedtestDashboard extends HTMLElement {
   }
 
   _formatTime(dateStr) {
-    if (!dateStr || dateStr === 'unknown' || dateStr === 'unavailable') return 'Never tested';
+    if (!dateStr || dateStr === 'unknown' || dateStr === 'unavailable') return translate(this._hass, 'never_tested');
     try {
       const date = new Date(dateStr);
       const now = new Date();
       const diff = Math.floor((now - date) / 1000);
-      if (diff < 60) return 'Just now';
-      if (diff < 3600) return `${Math.floor(diff / 60)} min ago`;
-      if (diff < 86400) return `${Math.floor(diff / 3600)} hours ago`;
+      if (diff < 60) return translate(this._hass, 'just_now');
+      if (diff < 3600) return translate(this._hass, 'minutes_ago', { count: Math.floor(diff / 60) });
+      if (diff < 86400) return translate(this._hass, 'hours_ago', { count: Math.floor(diff / 3600) });
       return date.toLocaleDateString();
     } catch { return dateStr; }
   }
@@ -465,7 +469,9 @@ class OoklaSpeedtestDashboard extends HTMLElement {
 
     render() {
       const e = this._config.entities;
-      const labels = this._config.labels || { download: 'Download', upload: 'Upload', ping: 'Ping', jitter: 'Jitter', grade: 'Grade' };
+      this._language = cardLanguage(this._hass);
+      const t = key => translate(this._hass, key);
+      const labels = translateLabels(this._hass, this._config.labels);
       
       this.shadowRoot.innerHTML = `
         <style>
@@ -776,10 +782,10 @@ class OoklaSpeedtestDashboard extends HTMLElement {
         <div class="card">
           <div class="header">
             <div class="isp-info">
-              <div class="isp-name" data-text="Loading..."></div>
+              <div class="isp-name" data-text="${t('loading')}"></div>
               <div class="server-name" data-text="-"></div>
             </div>
-            <a href="#" class="result-link" target="_blank" rel="noopener" style="display:none;">View Results ↗</a>
+            <a href="#" class="result-link" target="_blank" rel="noopener" style="display:none;">${t('view_results')} ↗</a>
           </div>
           
           <div class="metrics-grid">
@@ -790,14 +796,14 @@ class OoklaSpeedtestDashboard extends HTMLElement {
             <div class="metric metric-grade" id="m-grade"><div class="label">${labels.grade}</div><div class="value">-</div></div>
           </div>
         <div class="optional-grid" id="opt-grid">
-          <div class="metric metric-ping-min" id="m-pmin"><div class="label">Ping Min</div><div class="value"></div></div>
-          <div class="metric metric-ping-max" id="m-pmax"><div class="label">Ping Max</div><div class="value"></div></div>
-          <div class="metric metric-dl-ping" id="m-dlp"><div class="label">DL Ping</div><div class="value"></div></div>
-          <div class="metric metric-dl-jitter" id="m-dlj"><div class="label">DL Jitter</div><div class="value"></div></div>
-          <div class="metric metric-ul-ping" id="m-ulp"><div class="label">UL Ping</div><div class="value"></div></div>
-          <div class="metric metric-ul-jitter" id="m-ulj"><div class="label">UL Jitter</div><div class="value"></div></div>
-          <div class="metric metric-dl-compliance" id="m-dlc"><div class="label">DL Plan</div><div class="value"></div></div>
-          <div class="metric metric-ul-compliance" id="m-ulc"><div class="label">UL Plan</div><div class="value"></div></div>
+          <div class="metric metric-ping-min" id="m-pmin"><div class="label">${t('ping_min')}</div><div class="value"></div></div>
+          <div class="metric metric-ping-max" id="m-pmax"><div class="label">${t('ping_max')}</div><div class="value"></div></div>
+          <div class="metric metric-dl-ping" id="m-dlp"><div class="label">${t('dl_ping')}</div><div class="value"></div></div>
+          <div class="metric metric-dl-jitter" id="m-dlj"><div class="label">${t('dl_jitter')}</div><div class="value"></div></div>
+          <div class="metric metric-ul-ping" id="m-ulp"><div class="label">${t('ul_ping')}</div><div class="value"></div></div>
+          <div class="metric metric-ul-jitter" id="m-ulj"><div class="label">${t('ul_jitter')}</div><div class="value"></div></div>
+          <div class="metric metric-dl-compliance" id="m-dlc"><div class="label">${t('dl_plan')}</div><div class="value"></div></div>
+          <div class="metric metric-ul-compliance" id="m-ulc"><div class="label">${t('ul_plan')}</div><div class="value"></div></div>
         </div>
 
         ${this._config.show_gauges ? `
@@ -816,7 +822,7 @@ class OoklaSpeedtestDashboard extends HTMLElement {
             <div class="gauge-content">
               <div class="gauge-label">${labels.download}</div>
               <div class="gauge-value">0</div>
-              <div class="gauge-unit">Mbps</div>
+              <div class="gauge-unit">${t('mbps')}</div>
             </div>
           </div>
 
@@ -834,7 +840,7 @@ class OoklaSpeedtestDashboard extends HTMLElement {
             <div class="gauge-content">
               <div class="gauge-label">${labels.upload}</div>
               <div class="gauge-value">0</div>
-              <div class="gauge-unit">Mbps</div>
+              <div class="gauge-unit">${t('mbps')}</div>
             </div>
           </div>
         </div>
@@ -849,8 +855,8 @@ class OoklaSpeedtestDashboard extends HTMLElement {
         ` : ''}
         
         <div class="footer">
-          <span class="last-test">Never tested</span>
-          <button class="run-btn" id="run">▶ Run Test</button>
+          <span class="last-test">${t('never_tested')}</span>
+          <button class="run-btn" id="run">▶ ${t('run_test')}</button>
         </div>
       </div>
     `;

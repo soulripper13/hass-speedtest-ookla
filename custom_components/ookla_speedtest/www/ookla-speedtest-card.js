@@ -12,6 +12,7 @@
  */
 
 import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
+import { cardLanguage, formatNumber, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
 
 class OoklaSpeedtestCard extends HTMLElement {
   constructor() {
@@ -67,6 +68,7 @@ class OoklaSpeedtestCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this.isConnected && this._language !== cardLanguage(hass)) this.render();
     this.updateCard();
   }
 
@@ -128,20 +130,20 @@ class OoklaSpeedtestCard extends HTMLElement {
     this._updateGauge('upload', upload, this._config.max_upload);
 
     // Update metrics
-    this._updateMetric('ping', ping, 'ms');
-    this._updateMetric('jitter', jitter, 'ms');
+    this._updateMetric('ping', ping, translate(this._hass, 'ms'));
+    this._updateMetric('jitter', jitter, translate(this._hass, 'ms'));
     this._updateMetric('grade', grade, '');
 
     // Update header
     const ispEl = this.shadowRoot.querySelector('.isp-name');
     const serverEl = this.shadowRoot.querySelector('.server-name');
-    if (ispEl) ispEl.textContent = isp || 'Unknown ISP';
-    if (serverEl) serverEl.textContent = server || 'Unknown Server';
+    if (ispEl) ispEl.textContent = isp || translate(this._hass, 'unknown_isp');
+    if (serverEl) serverEl.textContent = server || translate(this._hass, 'unknown_server');
 
     // Update footer
     const lastTestEl = this.shadowRoot.querySelector('.last-test');
     if (lastTestEl) {
-      lastTestEl.textContent = lastTest ? this._formatDate(lastTest) : 'Never';
+      lastTestEl.textContent = lastTest ? this._formatDate(lastTest) : translate(this._hass, 'never');
     }
 
     // Update result link
@@ -201,7 +203,7 @@ class OoklaSpeedtestCard extends HTMLElement {
   _updateMetric(type, value, unit) {
     const el = this.shadowRoot.querySelector(`.metric-${type} .metric-value`);
     if (el) {
-      let displayValue = value || '-';
+      const displayValue = value ? formatNumber(this._hass, value) : '-';
       if (type === 'grade' && value) {
         const colors = { 'A+': '#22c55e', 'A': '#22c55e', 'B': '#84cc16', 'C': '#eab308' };
         const color = colors[value] || '#ef4444';
@@ -213,7 +215,7 @@ class OoklaSpeedtestCard extends HTMLElement {
   }
 
   _formatDate(dateStr) {
-    if (!dateStr || dateStr === 'unknown' || dateStr === 'unavailable') return 'Never';
+    if (!dateStr || dateStr === 'unknown' || dateStr === 'unavailable') return translate(this._hass, 'never');
     try {
       const date = new Date(dateStr);
       return date.toLocaleString();
@@ -243,14 +245,16 @@ class OoklaSpeedtestCard extends HTMLElement {
         this._isRunning = false;
         if (btn) {
           btn.classList.remove('running');
-          btn.textContent = 'GO';
+          btn.textContent = translate(this._hass, 'go');
         }
       }, 3000);
     });
   }
 
   render() {
-    const labels = this._config.labels || { download: 'Download', upload: 'Upload', ping: 'Ping', jitter: 'Jitter', grade: 'Grade' };
+    this._language = cardLanguage(this._hass);
+    const t = key => translate(this._hass, key);
+    const labels = translateLabels(this._hass, this._config.labels);
     
     this.shadowRoot.innerHTML = `
       <style>
@@ -604,7 +608,7 @@ class OoklaSpeedtestCard extends HTMLElement {
         <div class="content-wrapper">
           <div class="header">
             <div class="header-icon">🌐</div>
-            <div class="isp-name">Loading...</div>
+            <div class="isp-name">${t('loading')}</div>
             <div class="server-name">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               <span>-</span>
@@ -631,7 +635,7 @@ class OoklaSpeedtestCard extends HTMLElement {
               <div class="gauge-content">
                 <div class="gauge-label">${labels.download}</div>
                 <div class="gauge-value">0</div>
-                <div class="gauge-unit">Mbps</div>
+                <div class="gauge-unit">${t('mbps')}</div>
               </div>
             </div>
             
@@ -643,25 +647,25 @@ class OoklaSpeedtestCard extends HTMLElement {
               <div class="gauge-content">
                 <div class="gauge-label">${labels.upload}</div>
                 <div class="gauge-value">0</div>
-                <div class="gauge-unit">Mbps</div>
+                <div class="gauge-unit">${t('mbps')}</div>
               </div>
             </div>
           </div>
           
           <div class="go-button-container">
-            <button class="go-button">GO</button>
+            <button class="go-button">${t('go')}</button>
           </div>
           
           <div class="metrics">
             <div class="metric metric-ping">
               <div class="metric-icon">⚡</div>
               <div class="metric-label">${labels.ping}</div>
-              <div class="metric-value">- ms</div>
+              <div class="metric-value">- ${t('ms')}</div>
             </div>
             <div class="metric metric-jitter">
               <div class="metric-icon">📶</div>
               <div class="metric-label">${labels.jitter}</div>
-              <div class="metric-value">- ms</div>
+              <div class="metric-value">- ${t('ms')}</div>
             </div>
             <div class="metric metric-grade">
               <div class="metric-icon">🏆</div>
@@ -671,8 +675,8 @@ class OoklaSpeedtestCard extends HTMLElement {
           </div>
           
           <div class="footer">
-            <div class="last-test">Never tested</div>
-            <a href="#" class="result-link" target="_blank" rel="noopener noreferrer" style="display:none;">View Results</a>
+            <div class="last-test">${t('never_tested')}</div>
+            <a href="#" class="result-link" target="_blank" rel="noopener noreferrer" style="display:none;">${t('view_results')}</a>
           </div>
         </div>
       </div>

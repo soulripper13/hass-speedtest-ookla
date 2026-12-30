@@ -12,6 +12,7 @@
  */
 
 import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
+import { cardLanguage, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
 
 class OoklaSpeedtestMinimal extends HTMLElement {
   constructor() {
@@ -49,6 +50,7 @@ class OoklaSpeedtestMinimal extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this.isConnected && this._language !== cardLanguage(hass)) this.render();
     this.updateCard();
   }
 
@@ -105,10 +107,10 @@ class OoklaSpeedtestMinimal extends HTMLElement {
     const ulValid = typeof upload === 'number' && !isNaN(upload);
     const pingValid = typeof ping === 'number' && !isNaN(ping);
 
-    if (dlEl) dlEl.textContent = dlValid ? `${Math.round(download)} Mbps` : '--';
-    if (ulEl) ulEl.textContent = ulValid ? `${Math.round(upload)} Mbps` : '--';
-    if (pingEl) pingEl.textContent = pingValid ? `${Math.round(ping)} ms` : '--';
-    if (ispEl) ispEl.textContent = (isp && isp !== 'unknown' && isp !== 'unavailable') ? isp : 'Unknown ISP';
+    if (dlEl) dlEl.textContent = dlValid ? `${Math.round(download)} ${translate(this._hass, 'mbps')}` : '--';
+    if (ulEl) ulEl.textContent = ulValid ? `${Math.round(upload)} ${translate(this._hass, 'mbps')}` : '--';
+    if (pingEl) pingEl.textContent = pingValid ? `${Math.round(ping)} ${translate(this._hass, 'ms')}` : '--';
+    if (ispEl) ispEl.textContent = (isp && isp !== 'unknown' && isp !== 'unavailable') ? isp : translate(this._hass, 'unknown_isp');
 
     // Color coding
     if (dlEl && dlValid) {
@@ -150,14 +152,16 @@ class OoklaSpeedtestMinimal extends HTMLElement {
       );
       const btn = this.shadowRoot.querySelector('.test-btn');
       if (btn) {
-        btn.textContent = 'Testing...';
-        setTimeout(() => btn.textContent = 'Run Speed Test', 3000);
+        btn.textContent = translate(this._hass, 'testing');
+        setTimeout(() => btn.textContent = translate(this._hass, 'run_speed_test'), 3000);
       }
     }
   }
 
   render() {
-    const labels = this._config.labels || { download: 'Download', upload: 'Upload', ping: 'Ping' };
+    this._language = cardLanguage(this._hass);
+    const t = key => translate(this._hass, key);
+    const labels = translateLabels(this._hass, this._config.labels);
     
     this.shadowRoot.innerHTML = `
       <style>
@@ -280,7 +284,7 @@ class OoklaSpeedtestMinimal extends HTMLElement {
       </style>
       
       <div class="card">
-        <div class="isp-text">Internet Speed</div>
+        <div class="isp-text">${t('internet_speed')}</div>
         
         <div class="speeds">
           <div class="speed-block speed-block-dl">
@@ -301,7 +305,7 @@ class OoklaSpeedtestMinimal extends HTMLElement {
           <span>⚡</span> ${labels.ping}: <span class="ping-value">--</span>
         </div>
         
-        <button class="test-btn">Run Speed Test</button>
+        <button class="test-btn">${t('run_speed_test')}</button>
       </div>
     `;
 

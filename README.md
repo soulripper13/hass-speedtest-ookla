@@ -136,7 +136,7 @@ All configuration is handled through the Home Assistant UI.
 - How often to run automatic tests
 - Configurable via Duration Selector (e.g., 1 hour, 30 minutes)
 - Default: **24 hours**
-- *Note: Lower values consume more bandwidth.*
+- *Note: Ookla enforces a per-IP rate limit on the Speedtest CLI (roughly 2 tests per rolling hour per public IP, shared across all Speedtest clients on your network). A minimum interval of **30 minutes** is recommended to avoid exit code 173 rate-limit errors. Lower values also consume more bandwidth.*
 
 #### **Start Time**
 - Optional: Set a specific time for the schedule to start (e.g., `14:00:00`)

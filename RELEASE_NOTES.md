@@ -1,3 +1,24 @@
+# v3.2.0
+
+This release improves multi-instance reliability, adds card internationalization and complete German translations, and handles Ookla CLI rate limits more gracefully (#47, #49, #50, #51, #52).
+
+## Highlights
+
+- **Multi-Instance Serialization & Lifecycle Fixes (#49)**:
+  - Serialized speedtest CLI runs across instances with a shared lock so concurrent instances do not overlap and skew results.
+  - Armed `start_time` schedules at setup and properly canceled timers on entry unload/reload.
+  - Guarded binary downloads/extraction with a shared lock and moved file/temp-dir operations to the executor to prevent `Text file busy` races and blocking-call warnings.
+  - Fixed `ookla-speedtest-card-simple` to use configured entities and repainted all cards on DOM re-attach.
+- **Card Internationalization & Complete German Translation (#51, #52)**:
+  - Added `ookla-speedtest-card-i18n.js` so all five dashboard cards follow Home Assistant's user profile language (English and German included, locale-aware decimal formatting).
+  - Completed `translations/de.json` with all 63 integration configuration and options strings.
+- **Ookla Rate-Limit Handling & Diagnostic Visibility (#47)**:
+  - Detects exit code `173` / `"Limit reached"` responses, logs a clear warning about Ookla's per-IP rate limit (~2 tests/hour), and pauses scheduled runs for 60 minutes (manual `run_speedtest` calls still work on demand).
+  - Exposes `rate_limited` and `last_error` attributes on the `Last Test` sensor for automations and dashboards.
+  - Updated `README.md` to recommend a minimum 30-minute scan interval.
+- **Server Fallback Hardening (#50)**:
+  - Updated `_should_fallback_to_closest` to inspect both `stderr` and `stdout` when checking for `NoServersException` / `No servers defined`.
+
 # v3.1.6
 
 This release introduces a hard timeout and process cleanup to terminate hung Ookla speedtest CLI processes (#44, #45).

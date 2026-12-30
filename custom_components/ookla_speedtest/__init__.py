@@ -215,6 +215,10 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._run_lock: asyncio.Lock = hass.data.setdefault(
             f"{DOMAIN}_run_lock", asyncio.Lock()
         )
+        self.last_error: str | None = None
+        self.rate_limited: bool = False
+        self._rate_limit_until: float | None = None
+        self._manual_refresh_requested: bool = False
 
         # If start_time is set, we handle scheduling manually to prevent drift and align to clock
         update_interval = None
@@ -278,10 +282,45 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._unsub_schedule = None
         await super().async_shutdown()
 
+    async def async_request_manual_refresh(self) -> None:
+        """Trigger a manual refresh, bypassing any scheduled rate-limit backoff."""
+        self._manual_refresh_requested = True
+        try:
+            await self.async_request_refresh()
+        finally:
+            self._manual_refresh_requested = False
+
+    def _record_success(self) -> None:
+        """Clear error and rate-limit state after a successful test."""
+        self.last_error = None
+        self.rate_limited = False
+        self._rate_limit_until = None
+
+    def _record_failure(
+        self, error_msg: str, *, rate_limited: bool = False
+    ) -> None:
+        """Record the latest failure state and apply backoff when rate-limited."""
+        self.last_error = error_msg.strip() or "Unknown error"
+        self.rate_limited = rate_limited
+        if rate_limited:
+            self._rate_limit_until = time.monotonic() + 3600
+
     async def _async_update_data(self) -> dict[str, Any] | None:
         """Fetch new data from speedtest-cli."""
         if self.start_time:
             self._schedule_next()
+
+        if (
+            not self._manual_refresh_requested
+            and self._rate_limit_until is not None
+            and time.monotonic() < self._rate_limit_until
+        ):
+            remaining_min = int((self._rate_limit_until - time.monotonic()) // 60) + 1
+            _LOGGER.debug(
+                "Skipping scheduled speedtest due to Ookla rate-limit backoff (%d min remaining)",
+                remaining_min,
+            )
+            return None
 
         server_id = (
             self.server_id
@@ -295,7 +334,9 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             result = json.loads(process.stdout)
 
             _LOGGER.debug("Result from speedtest invocation: %s", result)
-            return self._process_speedtest_result(result)
+            processed = self._process_speedtest_result(result)
+            self._record_success()
+            return processed
         except subprocess.CalledProcessError as e:
             if self._should_fallback_to_closest(e, server_id):
                 _LOGGER.warning(
@@ -307,21 +348,34 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     process = await self._async_run_speedtest(fallback_cmd)
                     result = json.loads(process.stdout)
                     _LOGGER.debug("Result from fallback speedtest invocation: %s", result)
-                    return self._process_speedtest_result(result)
+                    processed = self._process_speedtest_result(result)
+                    self._record_success()
+                    return processed
                 except subprocess.CalledProcessError as fallback_error:
                     fallback_error_msg = (
                         fallback_error.stderr
                         or fallback_error.stdout
                         or "No error output"
                     )
-                    _LOGGER.error(
-                        "Fallback speedtest failed (exit code %s): %s. Command: %s",
-                        fallback_error.returncode,
-                        fallback_error_msg,
-                        " ".join(fallback_cmd),
-                    )
+                    is_rate_limited = self._is_rate_limit_error(fallback_error)
+                    self._record_failure(fallback_error_msg, rate_limited=is_rate_limited)
+                    if is_rate_limited:
+                        _LOGGER.warning(
+                            "Ookla Speedtest rate limit reached on fallback (exit code %s); "
+                            "pausing scheduled runs for 60 minutes: %s",
+                            fallback_error.returncode,
+                            fallback_error_msg,
+                        )
+                    else:
+                        _LOGGER.error(
+                            "Fallback speedtest failed (exit code %s): %s. Command: %s",
+                            fallback_error.returncode,
+                            fallback_error_msg,
+                            " ".join(fallback_cmd),
+                        )
                     return None
                 except json.JSONDecodeError as fallback_json_error:
+                    self._record_failure(f"Invalid JSON output: {fallback_json_error}")
                     _LOGGER.error(
                         "Failed to parse fallback Speedtest JSON output: %s. Output: %s",
                         fallback_json_error,
@@ -329,6 +383,7 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     )
                     return None
                 except (KeyError, TypeError) as fallback_data_error:
+                    self._record_failure(f"Unexpected data format: {fallback_data_error}")
                     _LOGGER.error(
                         "Unexpected data format in fallback speedtest result: %s",
                         fallback_data_error,
@@ -336,9 +391,20 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     return None
 
             error_msg = e.stderr or e.stdout or "No error output"
-            _LOGGER.error("Speedtest failed (exit code %s): %s. Command: %s", e.returncode, error_msg, " ".join(cmd))
+            is_rate_limited = self._is_rate_limit_error(e)
+            self._record_failure(error_msg, rate_limited=is_rate_limited)
+            if is_rate_limited:
+                _LOGGER.warning(
+                    "Ookla Speedtest rate limit reached (exit code %s). Ookla enforces a per-IP "
+                    "limit (~2 tests/hour); pausing scheduled runs for 60 minutes: %s",
+                    e.returncode,
+                    error_msg,
+                )
+            else:
+                _LOGGER.error("Speedtest failed (exit code %s): %s. Command: %s", e.returncode, error_msg, " ".join(cmd))
             return None
         except json.JSONDecodeError as e:
+            self._record_failure(f"Invalid JSON output: {e}")
             _LOGGER.error(
                 "Failed to parse Speedtest JSON output: %s. Output: %s",
                 e,
@@ -346,11 +412,14 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             return None
         except (KeyError, TypeError) as e:
+            self._record_failure(f"Unexpected data format: {e}")
             _LOGGER.error("Unexpected data format in speedtest result: %s", e)
             return None
-        except UpdateFailed:
+        except UpdateFailed as e:
+            self._record_failure(str(e))
             raise
         except Exception as e:
+            self._record_failure(str(e))
             _LOGGER.error(
                 "Unexpected error during speedtest: %s. Command: %s", e, " ".join(cmd)
             )
@@ -422,6 +491,11 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
         return process
 
+    def _is_rate_limit_error(self, error: subprocess.CalledProcessError) -> bool:
+        """Return true when Ookla CLI rejects the request due to rate limiting."""
+        combined_output = f"{error.stderr or ''}\n{error.stdout or ''}"
+        return error.returncode == 173 or "Limit reached" in combined_output
+
     def _should_fallback_to_closest(
         self, error: subprocess.CalledProcessError, server_id: str | None
     ) -> bool:
@@ -429,9 +503,10 @@ class SpeedtestCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not self.fallback_to_closest or not server_id:
             return False
 
-        error_msg = error.stderr or error.stdout or ""
+        combined_output = f"{error.stderr or ''}\n{error.stdout or ''}"
         return error.returncode == 2 and (
-            "NoServersException" in error_msg or "No servers defined" in error_msg
+            "NoServersException" in combined_output
+            or "No servers defined" in combined_output
         )
 
     def _process_speedtest_result(self, result: dict[str, Any]) -> dict[str, Any]:
@@ -680,7 +755,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             coordinators = list(hass.data[DOMAIN].values())
 
         for item in coordinators:
-            await item.async_request_refresh()
+            await item.async_request_manual_refresh()
 
     hass.services.async_register(
         DOMAIN,

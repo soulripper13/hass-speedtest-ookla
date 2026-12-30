@@ -348,6 +348,16 @@ class OoklaSpeedtestSensor(CoordinatorEntity[SpeedtestCoordinator], RestoreSenso
             return self.coordinator.data[self._key]
         return self._restored_value
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return extra state attributes for diagnostic visibility."""
+        if self._key != ATTR_DATE_LAST_TEST:
+            return None
+        return {
+            "rate_limited": self.coordinator.rate_limited,
+            "last_error": self.coordinator.last_error,
+        }
+
     def _parse_restored_state(self, state_str: str) -> Any:
         """Parse restored state from raw state string."""
         if self._key == ATTR_DATE_LAST_TEST:

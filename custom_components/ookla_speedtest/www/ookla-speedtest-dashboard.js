@@ -11,8 +11,8 @@
  * - Added cache busting support
  */
 
-import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
-import { cardLanguage, formatNumber, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
+import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.2.2';
+import { cardLanguage, formatNumber, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.2.2';
 
 class OoklaSpeedtestDashboard extends HTMLElement {
   constructor() {
@@ -902,6 +902,10 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this._elements && this._language !== cardLanguage(hass)) {
+      this._elements = null;
+      this.render();
+    }
     if (this._elements) {
       this._elements.forEach(el => el.hass = hass);
     }
@@ -916,6 +920,8 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
 
     this.innerHTML = '';
     this._elements = [];
+    this._language = cardLanguage(this._hass);
+    const t = (key, values) => translate(this._hass, key, values);
 
     const container = document.createElement('div');
     container.style.cssText = "display: flex; flex-direction: column; gap: 12px; padding: 10px; font-family: sans-serif;";
@@ -924,12 +930,12 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
     // General Section
     const genDiv = document.createElement('div');
     genDiv.style.cssText = "border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 10px; background: var(--card-background-color, #222);";
-    genDiv.innerHTML = `<div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-color, #0ea5e9); font-size: 13px; text-transform: uppercase;">General Settings</div>`;
+    genDiv.innerHTML = `<div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-color, #0ea5e9); font-size: 13px; text-transform: uppercase;">${t('editor_general')}</div>`;
 
     // Show Gauges Toggle
     const gaugesToggle = document.createElement('div');
     gaugesToggle.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    gaugesToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Show Gauges</label>`;
+    gaugesToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_show_gauges')}</label>`;
     const gaugesCheckbox = document.createElement('input');
     gaugesCheckbox.type = "checkbox";
     gaugesCheckbox.checked = this._config.show_gauges !== false;
@@ -941,7 +947,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
     // Max Download
     const maxDlOption = document.createElement('div');
     maxDlOption.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    maxDlOption.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Max Download (Mbps)</label>`;
+    maxDlOption.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_max_download')}</label>`;
     const maxDlInput = document.createElement('input');
     maxDlInput.type = "number";
     maxDlInput.value = this._config.max_download || 1000;
@@ -953,7 +959,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
     // Max Upload
     const maxUlOption = document.createElement('div');
     maxUlOption.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    maxUlOption.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Max Upload (Mbps)</label>`;
+    maxUlOption.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_max_upload')}</label>`;
     const maxUlInput = document.createElement('input');
     maxUlInput.type = "number";
     maxUlInput.value = this._config.max_upload || 500;
@@ -965,7 +971,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
     // Show Charts Toggle
     const chartsToggle = document.createElement('div');
     chartsToggle.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    chartsToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Show Charts</label>`;
+    chartsToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_show_charts')}</label>`;
     const chartsCheckbox = document.createElement('input');
     chartsCheckbox.type = "checkbox";
     chartsCheckbox.checked = this._config.show_charts !== false;
@@ -976,7 +982,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
 
     const historyOption = document.createElement('div');
     historyOption.style.cssText = "display: flex; align-items: center; justify-content: space-between;";
-    historyOption.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">History (hours)</label>`;
+    historyOption.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_history_hours')}</label>`;
     const historyInput = document.createElement('input');
     historyInput.type = "number";
     historyInput.value = this._config.history_hours || 168;
@@ -992,12 +998,12 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
     // Chart appearance section
     const chartDiv = document.createElement('div');
     chartDiv.style.cssText = "border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 10px; background: var(--card-background-color, #222);";
-    chartDiv.innerHTML = `<div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-color, #0ea5e9); font-size: 13px; text-transform: uppercase;">Chart Appearance</div>`;
+    chartDiv.innerHTML = `<div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-color, #0ea5e9); font-size: 13px; text-transform: uppercase;">${t('editor_chart_appearance')}</div>`;
 
-    const createChartNumber = (key, label, defaultValue, min, max, step) => {
+    const createChartNumber = (key, defaultValue, min, max, step) => {
       const option = document.createElement('div');
       option.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-      option.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${label}</label>`;
+      option.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t(`editor_${key}`)}</label>`;
       const input = document.createElement('input');
       input.type = 'number';
       input.value = this._config[key] ?? defaultValue;
@@ -1010,22 +1016,22 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
       return option;
     };
 
-    chartDiv.appendChild(createChartNumber('chart_points', 'Maximum data points', 100, 2, 500, 1));
-    chartDiv.appendChild(createChartNumber('chart_height', 'Chart height (px)', 70, 30, 200, 5));
-    chartDiv.appendChild(createChartNumber('chart_stroke_width', 'Line width (px)', 2, 0.5, 10, 0.5));
-    chartDiv.appendChild(createChartNumber('chart_area_opacity', 'Area opacity', 0.25, 0, 1, 0.05));
-    chartDiv.appendChild(createChartNumber('chart_point_radius', 'Point radius', 0.75, 0.25, 4, 0.25));
+    chartDiv.appendChild(createChartNumber('chart_points', 100, 2, 500, 1));
+    chartDiv.appendChild(createChartNumber('chart_height', 70, 30, 200, 5));
+    chartDiv.appendChild(createChartNumber('chart_stroke_width', 2, 0.5, 10, 0.5));
+    chartDiv.appendChild(createChartNumber('chart_area_opacity', 0.25, 0, 1, 0.05));
+    chartDiv.appendChild(createChartNumber('chart_point_radius', 0.75, 0.25, 4, 0.25));
 
-    const createChartSelect = (key, label, defaultValue, values) => {
+    const createChartSelect = (key, defaultValue, values) => {
       const option = document.createElement('div');
       option.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-      option.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${label}</label>`;
+      option.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t(`editor_${key}`)}</label>`;
       const select = document.createElement('select');
-      select.style.cssText = "padding: 6px; border-radius: 4px; border: 1px solid var(--divider-color, #444); background: var(--card-background-color, #111); color: var(--primary-text-color, #fff); width: 100px;";
+      select.style.cssText = "padding: 6px; border-radius: 4px; border: 1px solid var(--divider-color, #444); background: var(--card-background-color, #111); color: var(--primary-text-color, #fff); min-width: 100px;";
       values.forEach(value => {
         const item = document.createElement('option');
         item.value = value;
-        item.textContent = value[0].toUpperCase() + value.slice(1);
+        item.textContent = t(`editor_${key}_${value}`);
         item.selected = value === (this._config[key] || defaultValue);
         select.appendChild(item);
       });
@@ -1034,12 +1040,12 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
       return option;
     };
 
-    chartDiv.appendChild(createChartSelect('chart_line_style', 'Line style', 'solid', ['solid', 'dashed', 'dotted']));
-    chartDiv.appendChild(createChartSelect('chart_line_cap', 'Line caps', 'round', ['round', 'butt', 'square']));
+    chartDiv.appendChild(createChartSelect('chart_line_style', 'solid', ['solid', 'dashed', 'dotted']));
+    chartDiv.appendChild(createChartSelect('chart_line_cap', 'round', ['round', 'butt', 'square']));
 
     const areaToggle = document.createElement('div');
     areaToggle.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    areaToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Show chart area</label>`;
+    areaToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_chart_show_area')}</label>`;
     const areaCheckbox = document.createElement('input');
     areaCheckbox.type = 'checkbox';
     areaCheckbox.checked = this._config.chart_show_area !== false;
@@ -1050,7 +1056,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
 
     const pointsToggle = document.createElement('div');
     pointsToggle.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    pointsToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Show data points</label>`;
+    pointsToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_chart_show_points')}</label>`;
     const pointsCheckbox = document.createElement('input');
     pointsCheckbox.type = 'checkbox';
     pointsCheckbox.checked = this._config.chart_show_points === true;
@@ -1061,7 +1067,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
 
     const zeroToggle = document.createElement('div');
     zeroToggle.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;";
-    zeroToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">Start vertical scale at zero</label>`;
+    zeroToggle.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${t('editor_chart_include_zero')}</label>`;
     const zeroCheckbox = document.createElement('input');
     zeroCheckbox.type = 'checkbox';
     zeroCheckbox.checked = this._config.chart_include_zero === true;
@@ -1074,7 +1080,7 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
     const createChartColor = (configKey, key, defaultColor, label) => {
       const option = document.createElement('div');
       option.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;";
-      option.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc); text-transform: capitalize;">${key} ${label}</label>`;
+      option.innerHTML = `<label style="font-size: 12px; color: var(--secondary-text-color, #ccc);">${label}</label>`;
       const input = document.createElement('input');
       input.type = 'color';
       input.value = this._config[configKey]?.[key] || defaultColor;
@@ -1087,28 +1093,29 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
       return option;
     };
     Object.entries(chartColors).forEach(([key, defaultColor]) => {
-      chartDiv.appendChild(createChartColor('chart_colors', key, defaultColor, 'line'));
-      chartDiv.appendChild(createChartColor('chart_area_colors', key, defaultColor, 'area'));
+      chartDiv.appendChild(createChartColor('chart_colors', key, defaultColor, t('editor_line_color', { name: t(key) })));
+      chartDiv.appendChild(createChartColor('chart_area_colors', key, defaultColor, t('editor_area_color', { name: t(key) })));
     });
     container.appendChild(chartDiv);
 
     // Labels Section
     const labelsDiv = document.createElement('div');
     labelsDiv.style.cssText = "border: 1px solid var(--divider-color, #444); border-radius: 8px; padding: 10px; background: var(--card-background-color, #222); margin-top: 10px;";
-    labelsDiv.innerHTML = `<div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-color, #0ea5e9); font-size: 13px; text-transform: uppercase;">Labels</div>`;
+    labelsDiv.innerHTML = `<div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-color, #0ea5e9); font-size: 13px; text-transform: uppercase;">${t('editor_labels')}</div>`;
 
-    const createLabelInput = (key, label, defaultValue) => {
+    const labelValues = translateLabels(this._hass, this._config.labels);
+    const createLabelInput = (key) => {
       const div = document.createElement('div');
       div.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;";
       
       const lbl = document.createElement('label');
-      lbl.innerText = label;
+      lbl.innerText = t(key);
       lbl.style.cssText = "font-size: 12px; color: var(--secondary-text-color, #ccc);";
       div.appendChild(lbl);
 
       const input = document.createElement('input');
       input.type = "text";
-      input.value = (this._config.labels && this._config.labels[key]) || defaultValue;
+      input.value = labelValues[key];
       input.style.cssText = "padding: 6px; border-radius: 4px; border: 1px solid var(--divider-color, #444); background: var(--card-background-color, #111); color: var(--primary-text-color, #fff); width: 100px;";
       input.addEventListener('change', (e) => {
         const labels = { ...(this._config.labels || {}) };
@@ -1120,11 +1127,11 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
       return div;
     };
 
-    labelsDiv.appendChild(createLabelInput('download', 'Download', 'Download'));
-    labelsDiv.appendChild(createLabelInput('upload', 'Upload', 'Upload'));
-    labelsDiv.appendChild(createLabelInput('ping', 'Ping', 'Ping'));
-    labelsDiv.appendChild(createLabelInput('jitter', 'Jitter', 'Jitter'));
-    labelsDiv.appendChild(createLabelInput('grade', 'Grade', 'Grade'));
+    labelsDiv.appendChild(createLabelInput('download'));
+    labelsDiv.appendChild(createLabelInput('upload'));
+    labelsDiv.appendChild(createLabelInput('ping'));
+    labelsDiv.appendChild(createLabelInput('jitter'));
+    labelsDiv.appendChild(createLabelInput('grade'));
     container.appendChild(labelsDiv);
 
     // Helpers
@@ -1160,26 +1167,26 @@ class OoklaSpeedtestDashboardEditor extends HTMLElement {
       return secDiv;
     };
 
-    container.appendChild(createSection("Core Entities", [
-      { key: 'download', label: 'Download' },
-      { key: 'upload', label: 'Upload' },
-      { key: 'ping', label: 'Ping' },
-      { key: 'jitter', label: 'Jitter' },
-      { key: 'grade', label: 'Grade' }
+    container.appendChild(createSection(t('editor_core_entities'), [
+      { key: 'download', label: t('download') },
+      { key: 'upload', label: t('upload') },
+      { key: 'ping', label: t('ping') },
+      { key: 'jitter', label: t('jitter') },
+      { key: 'grade', label: t('grade') }
     ]));
 
-    container.appendChild(createSection("Extended Latency", [
-      { key: 'ping_min', label: 'Ping Min' },
-      { key: 'ping_max', label: 'Ping Max' },
-      { key: 'dl_ping', label: 'DL Ping' },
-      { key: 'ul_ping', label: 'UL Ping' }
+    container.appendChild(createSection(t('editor_extended_latency'), [
+      { key: 'ping_min', label: t('ping_min') },
+      { key: 'ping_max', label: t('ping_max') },
+      { key: 'dl_ping', label: t('dl_ping') },
+      { key: 'ul_ping', label: t('ul_ping') }
     ]));
 
-    container.appendChild(createSection("Stability & Compliance", [
-      { key: 'dl_compliance', label: 'DL Plan %' },
-      { key: 'ul_compliance', label: 'UL Plan %' },
-      { key: 'dl_jitter', label: 'DL Jitter' },
-      { key: 'ul_jitter', label: 'UL Jitter' }
+    container.appendChild(createSection(t('editor_stability'), [
+      { key: 'dl_compliance', label: `${t('dl_plan')} %` },
+      { key: 'ul_compliance', label: `${t('ul_plan')} %` },
+      { key: 'dl_jitter', label: t('dl_jitter') },
+      { key: 'ul_jitter', label: t('ul_jitter') }
     ]));
 
     this.appendChild(container);

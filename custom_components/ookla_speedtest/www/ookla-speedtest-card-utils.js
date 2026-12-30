@@ -1,3 +1,5 @@
+import { translate } from './ookla-speedtest-card-i18n.js?v=3.2.2';
+
 const SHADOW_PRESETS = {
   theme: null,
   none: 'none',
@@ -64,11 +66,12 @@ export function applyCardAppearance(root, config) {
 
 export function createAppearanceEditor(editor) {
   const appearance = editor._config.appearance || {};
+  const t = key => translate(editor._hass, key);
   const section = document.createElement('div');
   section.style.cssText = 'border: 1px solid var(--divider-color); border-radius: 8px; padding: 12px; background: var(--card-background-color);';
 
   const heading = document.createElement('div');
-  heading.textContent = 'Card Appearance';
+  heading.textContent = t('editor_appearance');
   heading.style.cssText = 'font-size: 13px; font-weight: 600; color: var(--primary-text-color); margin-bottom: 12px;';
   section.appendChild(heading);
 
@@ -95,48 +98,48 @@ export function createAppearanceEditor(editor) {
   ['theme', 'none', 'subtle', 'medium', 'strong'].forEach(value => {
     const option = document.createElement('option');
     option.value = value;
-    option.textContent = value[0].toUpperCase() + value.slice(1);
+    option.textContent = t(`editor_shadow_${value}`);
     option.selected = value === (appearance.shadow || 'theme');
     shadow.appendChild(option);
   });
   shadow.addEventListener('change', event => update('shadow', event.target.value));
-  addRow('Shadow', shadow);
+  addRow(t('editor_shadow'), shadow);
 
   const textFields = [
-    ['custom_shadow', 'Custom shadow', 'e.g. 0 8px 24px rgba(0,0,0,.2)'],
-    ['font_family', 'Font family', 'Theme default']
+    ['custom_shadow', 'editor_custom_shadow_example'],
+    ['font_family', 'editor_theme_default']
   ];
-  textFields.forEach(([key, label, placeholder]) => {
+  textFields.forEach(([key, placeholder]) => {
     const input = document.createElement('input');
     input.type = 'text';
     input.value = appearance[key] || '';
-    input.placeholder = placeholder;
+    input.placeholder = t(placeholder);
     input.style.cssText = inputStyle;
     input.addEventListener('change', event => update(key, event.target.value.trim()));
-    addRow(label, input);
+    addRow(t(`editor_${key}`), input);
   });
 
   const colorFields = [
-    ['shadow_color', 'Shadow color', '#000000'],
-    ['background_color', 'Background color', '#1f2937'],
-    ['border_color', 'Border color', '#64748b'],
-    ['text_color', 'Text color', '#f8fafc'],
-    ['accent_color', 'Accent color', '#0ea5e9']
+    ['shadow_color', '#000000'],
+    ['background_color', '#1f2937'],
+    ['border_color', '#64748b'],
+    ['text_color', '#f8fafc'],
+    ['accent_color', '#0ea5e9']
   ];
-  colorFields.forEach(([key, label, fallback]) => {
+  colorFields.forEach(([key, fallback]) => {
     const control = document.createElement('div');
     control.style.cssText = 'display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; min-width: 0;';
 
     const picker = document.createElement('input');
     picker.type = 'color';
     picker.value = /^#[0-9a-f]{6}$/i.test(appearance[key] || '') ? appearance[key] : fallback;
-    picker.title = `Choose ${label.toLowerCase()}`;
+    picker.title = t('editor_choose_color');
     picker.style.cssText = 'width: 42px; height: 34px; box-sizing: border-box; padding: 2px; border: 1px solid var(--divider-color); border-radius: 4px; background: var(--secondary-background-color); cursor: pointer;';
 
     const text = document.createElement('input');
     text.type = 'text';
     text.value = appearance[key] || '';
-    text.placeholder = 'Theme default';
+    text.placeholder = t('editor_theme_default');
     text.style.cssText = inputStyle;
 
     picker.addEventListener('input', event => {
@@ -150,26 +153,26 @@ export function createAppearanceEditor(editor) {
     });
 
     control.append(picker, text);
-    addRow(label, control);
+    addRow(t(`editor_${key}`), control);
   });
 
   const numberFields = [
-    ['border_width', 'Border width', 0, 10, 1],
-    ['border_radius', 'Corner radius', 0, 64, 1],
-    ['backdrop_blur', 'Backdrop blur', 0, 60, 1],
-    ['padding', 'Card padding', 0, 64, 1]
+    ['border_width', 0, 10, 1],
+    ['border_radius', 0, 64, 1],
+    ['backdrop_blur', 0, 60, 1],
+    ['padding', 0, 64, 1]
   ];
-  numberFields.forEach(([key, label, min, max, step]) => {
+  numberFields.forEach(([key, min, max, step]) => {
     const input = document.createElement('input');
     input.type = 'number';
     input.value = appearance[key] ?? '';
-    input.placeholder = 'Theme default';
+    input.placeholder = t('editor_theme_default');
     input.min = String(min);
     input.max = String(max);
     input.step = String(step);
     input.style.cssText = inputStyle;
     input.addEventListener('change', event => update(key, event.target.value === '' ? '' : Number(event.target.value)));
-    addRow(`${label} (px)`, input);
+    addRow(t(`editor_${key}`), input);
   });
 
   return section;

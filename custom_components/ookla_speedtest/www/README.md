@@ -204,7 +204,7 @@ appearance:
 
 ### Language (All Cards)
 
-The cards use the language of your Home Assistant user profile. Built-in translations include `en`, `de`, `es`, `fr`, `it`, `nl`, `pt`, `pt-BR`, `pl`, `ru`, `uk`, `cs`, `da`, `sv`, `nb`, `fi`, `hu`, `tr`, `ro`, `el`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ar`, and `he` (other languages fall back to English). Labels that you set yourself always stay as they are.
+The cards use the language of your Home Assistant user profile. Built-in translations include `en`, `de`, `es`, `fr`, `it`, `nl`, `pt`, `pt-BR`, `pl`, `ru`, `uk`, `cs`, `da`, `sv`, `nb`, `fi`, `hu`, `tr`, `ro`, `el`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ar`, and `he` (other languages fall back to English). Labels that you set yourself always stay as they are. The visual editors follow the same language; their texts are available in English and German so far.
 
 To add a language, copy the `en` block in `ookla-speedtest-card-i18n.js`, use the language code as its key and translate the values.
 

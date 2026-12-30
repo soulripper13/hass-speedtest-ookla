@@ -12,8 +12,8 @@
  * - Added cache busting support
  */
 
-import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
-import { cardLanguage, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
+import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.2.2';
+import { cardLanguage, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.2.2';
 
 class OoklaSpeedtestCompact extends HTMLElement {
   constructor() {
@@ -387,6 +387,10 @@ class OoklaSpeedtestCompactEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this._elements && this._language !== cardLanguage(hass)) {
+      this._elements = null;
+      this.render();
+    }
     if (this._elements) {
       this._elements.forEach(el => el.hass = hass);
     }
@@ -402,6 +406,8 @@ class OoklaSpeedtestCompactEditor extends HTMLElement {
 
     this.innerHTML = '';
     this._elements = [];
+    this._language = cardLanguage(this._hass);
+    const t = (key, values) => translate(this._hass, key, values);
 
     const container = document.createElement('div');
     container.style.cssText = "display: flex; flex-direction: column; gap: 12px; padding: 10px;";
@@ -410,20 +416,21 @@ class OoklaSpeedtestCompactEditor extends HTMLElement {
     // Labels Section
     const labelsDiv = document.createElement('div');
     labelsDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    labelsDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Labels (Tooltips)</div>`;
+    labelsDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_labels_tooltips')}</div>`;
 
-    const createLabelInput = (key, label, defaultValue) => {
+    const labelValues = translateLabels(this._hass, this._config.labels);
+    const createLabelInput = (key) => {
       const div = document.createElement('div');
       div.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;";
       
       const lbl = document.createElement('label');
-      lbl.innerText = label;
+      lbl.innerText = t(key);
       lbl.style.cssText = "font-size: 13px; color: var(--primary-text-color);";
       div.appendChild(lbl);
 
       const input = document.createElement('input');
       input.type = "text";
-      input.value = (this._config.labels && this._config.labels[key]) || defaultValue;
+      input.value = labelValues[key];
       input.style.cssText = "padding: 6px; border-radius: 4px; border: 1px solid var(--divider-color, #888); background: var(--card-background-color, #fff); color: var(--primary-text-color, #000); width: 100px;";
       input.addEventListener('change', (e) => {
         const labels = { ...(this._config.labels || {}) };
@@ -435,9 +442,9 @@ class OoklaSpeedtestCompactEditor extends HTMLElement {
       return div;
     };
 
-    labelsDiv.appendChild(createLabelInput('download', 'Download', 'Download'));
-    labelsDiv.appendChild(createLabelInput('upload', 'Upload', 'Upload'));
-    labelsDiv.appendChild(createLabelInput('ping', 'Ping', 'Ping'));
+    labelsDiv.appendChild(createLabelInput('download'));
+    labelsDiv.appendChild(createLabelInput('upload'));
+    labelsDiv.appendChild(createLabelInput('ping'));
     container.appendChild(labelsDiv);
 
     const createPicker = (key, label) => {
@@ -463,9 +470,9 @@ class OoklaSpeedtestCompactEditor extends HTMLElement {
         return div;
     };
 
-    container.appendChild(createPicker('download', 'Download Entity'));
-    container.appendChild(createPicker('upload', 'Upload Entity'));
-    container.appendChild(createPicker('ping', 'Ping Entity'));
+    container.appendChild(createPicker('download', t('editor_download_entity')));
+    container.appendChild(createPicker('upload', t('editor_upload_entity')));
+    container.appendChild(createPicker('ping', t('editor_ping_entity')));
 
     this.appendChild(container);
   }

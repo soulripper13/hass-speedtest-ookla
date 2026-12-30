@@ -11,8 +11,8 @@
  * - Added cache busting support
  */
 
-import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
-import { cardLanguage, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
+import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.2.2';
+import { cardLanguage, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.2.2';
 
 class OoklaSpeedtestMinimal extends HTMLElement {
   constructor() {
@@ -331,6 +331,10 @@ class OoklaSpeedtestMinimalEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this._elements && this._language !== cardLanguage(hass)) {
+      this._elements = null;
+      this.render();
+    }
     if (this._elements) {
       this._elements.forEach(el => el.hass = hass);
     }
@@ -350,6 +354,8 @@ class OoklaSpeedtestMinimalEditor extends HTMLElement {
 
     this.innerHTML = '';
     this._elements = [];
+    this._language = cardLanguage(this._hass);
+    const t = (key, values) => translate(this._hass, key, values);
 
     const container = document.createElement('div');
     container.style.cssText = "display: flex; flex-direction: column; gap: 12px; padding: 10px;";
@@ -358,20 +364,21 @@ class OoklaSpeedtestMinimalEditor extends HTMLElement {
     // Labels Section
     const labelsDiv = document.createElement('div');
     labelsDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    labelsDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Labels</div>`;
+    labelsDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_labels')}</div>`;
 
-    const createLabelInput = (key, label, defaultValue) => {
+    const labelValues = translateLabels(this._hass, this._config.labels);
+    const createLabelInput = (key) => {
       const div = document.createElement('div');
       div.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;";
       
       const lbl = document.createElement('label');
-      lbl.innerText = label;
+      lbl.innerText = t(key);
       lbl.style.cssText = "font-size: 13px; color: var(--primary-text-color);";
       div.appendChild(lbl);
 
       const input = document.createElement('input');
       input.type = "text";
-      input.value = (this._config.labels && this._config.labels[key]) || defaultValue;
+      input.value = labelValues[key];
       input.style.cssText = "padding: 6px; border-radius: 4px; border: 1px solid var(--divider-color, #888); background: var(--card-background-color, #fff); color: var(--primary-text-color, #000); width: 100px;";
       input.addEventListener('change', (e) => {
         const labels = { ...(this._config.labels || {}) };
@@ -383,14 +390,14 @@ class OoklaSpeedtestMinimalEditor extends HTMLElement {
       return div;
     };
 
-    labelsDiv.appendChild(createLabelInput('download', 'Download', 'Download'));
-    labelsDiv.appendChild(createLabelInput('upload', 'Upload', 'Upload'));
-    labelsDiv.appendChild(createLabelInput('ping', 'Ping', 'Ping'));
+    labelsDiv.appendChild(createLabelInput('download'));
+    labelsDiv.appendChild(createLabelInput('upload'));
+    labelsDiv.appendChild(createLabelInput('ping'));
     container.appendChild(labelsDiv);
 
     const entitiesDiv = document.createElement('div');
     entitiesDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    entitiesDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Entities</div>`;
+    entitiesDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_entities')}</div>`;
 
     const createPicker = (key, label) => {
       const div = document.createElement('div');
@@ -417,10 +424,10 @@ class OoklaSpeedtestMinimalEditor extends HTMLElement {
       return div;
     };
 
-    entitiesDiv.appendChild(createPicker('download', 'Download Entity'));
-    entitiesDiv.appendChild(createPicker('upload', 'Upload Entity'));
-    entitiesDiv.appendChild(createPicker('ping', 'Ping Entity'));
-    entitiesDiv.appendChild(createPicker('isp', 'ISP Entity'));
+    entitiesDiv.appendChild(createPicker('download', t('editor_download_entity')));
+    entitiesDiv.appendChild(createPicker('upload', t('editor_upload_entity')));
+    entitiesDiv.appendChild(createPicker('ping', t('editor_ping_entity')));
+    entitiesDiv.appendChild(createPicker('isp', t('editor_isp_entity')));
     
     container.appendChild(entitiesDiv);
     this.appendChild(container);

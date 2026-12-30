@@ -11,8 +11,8 @@
  * - Added cache busting support
  */
 
-import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
-import { cardLanguage, formatNumber, translate } from './ookla-speedtest-card-i18n.js?v=3.0.5';
+import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.2.2';
+import { cardLanguage, formatNumber, translate } from './ookla-speedtest-card-i18n.js?v=3.2.2';
 
 class OoklaSpeedtestCardSimple extends HTMLElement {
   constructor() {
@@ -198,6 +198,10 @@ class OoklaSpeedtestCardSimpleEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this._elements && this._language !== cardLanguage(hass)) {
+      this._elements = null;
+      this.render();
+    }
     if (this._elements) {
       this._elements.forEach(el => el.hass = hass);
     }
@@ -217,6 +221,8 @@ class OoklaSpeedtestCardSimpleEditor extends HTMLElement {
 
     this.innerHTML = '';
     this._elements = [];
+    this._language = cardLanguage(this._hass);
+    const t = (key, values) => translate(this._hass, key, values);
 
     const container = document.createElement('div');
     container.style.cssText = "display: flex; flex-direction: column; gap: 12px; padding: 10px;";
@@ -224,7 +230,7 @@ class OoklaSpeedtestCardSimpleEditor extends HTMLElement {
 
     const entitiesDiv = document.createElement('div');
     entitiesDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    entitiesDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Entities</div>`;
+    entitiesDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_entities')}</div>`;
 
     const createPicker = (key, label) => {
       const div = document.createElement('div');
@@ -251,9 +257,9 @@ class OoklaSpeedtestCardSimpleEditor extends HTMLElement {
       return div;
     };
 
-    entitiesDiv.appendChild(createPicker('download', 'Download Entity'));
-    entitiesDiv.appendChild(createPicker('upload', 'Upload Entity'));
-    entitiesDiv.appendChild(createPicker('ping', 'Ping Entity'));
+    entitiesDiv.appendChild(createPicker('download', t('editor_download_entity')));
+    entitiesDiv.appendChild(createPicker('upload', t('editor_upload_entity')));
+    entitiesDiv.appendChild(createPicker('ping', t('editor_ping_entity')));
     
     container.appendChild(entitiesDiv);
     this.appendChild(container);

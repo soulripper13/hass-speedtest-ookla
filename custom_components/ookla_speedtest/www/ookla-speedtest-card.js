@@ -11,8 +11,8 @@
  * - Added cache busting support
  */
 
-import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.0.5';
-import { cardLanguage, formatNumber, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.0.5';
+import { applyCardAppearance, createAppearanceEditor } from './ookla-speedtest-card-utils.js?v=3.2.2';
+import { cardLanguage, formatNumber, translate, translateLabels } from './ookla-speedtest-card-i18n.js?v=3.2.2';
 
 class OoklaSpeedtestCard extends HTMLElement {
   constructor() {
@@ -712,6 +712,10 @@ class OoklaSpeedtestCardEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (this._elements && this._language !== cardLanguage(hass)) {
+      this._elements = null;
+      this.render();
+    }
     if (this._elements) {
       this._elements.forEach(el => el.hass = hass);
     }
@@ -731,6 +735,8 @@ class OoklaSpeedtestCardEditor extends HTMLElement {
 
     this.innerHTML = '';
     this._elements = [];
+    this._language = cardLanguage(this._hass);
+    const t = (key, values) => translate(this._hass, key, values);
 
     const container = document.createElement('div');
     container.style.cssText = "display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;";
@@ -739,7 +745,7 @@ class OoklaSpeedtestCardEditor extends HTMLElement {
     // Gauge Settings Section
     const gaugeDiv = document.createElement('div');
     gaugeDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    gaugeDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Gauge Scale Settings</div>`;
+    gaugeDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_gauge_scale')}</div>`;
 
     const createInput = (key, label, defaultValue) => {
       const div = document.createElement('div');
@@ -762,27 +768,28 @@ class OoklaSpeedtestCardEditor extends HTMLElement {
       return div;
     };
 
-    gaugeDiv.appendChild(createInput('max_download', 'Max Download (Mbps)', 1000));
-    gaugeDiv.appendChild(createInput('max_upload', 'Max Upload (Mbps)', 500));
+    gaugeDiv.appendChild(createInput('max_download', t('editor_max_download'), 1000));
+    gaugeDiv.appendChild(createInput('max_upload', t('editor_max_upload'), 500));
     container.appendChild(gaugeDiv);
 
     // Labels Section
     const labelsDiv = document.createElement('div');
     labelsDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    labelsDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Labels</div>`;
+    labelsDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_labels')}</div>`;
 
-    const createLabelInput = (key, label, defaultValue) => {
+    const labelValues = translateLabels(this._hass, this._config.labels);
+    const createLabelInput = (key) => {
       const div = document.createElement('div');
       div.style.cssText = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;";
       
       const lbl = document.createElement('label');
-      lbl.innerText = label;
+      lbl.innerText = t(key);
       lbl.style.cssText = "font-size: 13px; color: var(--primary-text-color);";
       div.appendChild(lbl);
 
       const input = document.createElement('input');
       input.type = "text";
-      input.value = (this._config.labels && this._config.labels[key]) || defaultValue;
+      input.value = labelValues[key];
       input.style.cssText = "padding: 6px; border-radius: 4px; border: 1px solid var(--divider-color, #888); background: var(--card-background-color, #fff); color: var(--primary-text-color, #000); width: 100px;";
       input.addEventListener('change', (e) => {
         const labels = { ...(this._config.labels || {}) };
@@ -794,17 +801,17 @@ class OoklaSpeedtestCardEditor extends HTMLElement {
       return div;
     };
 
-    labelsDiv.appendChild(createLabelInput('download', 'Download', 'Download'));
-    labelsDiv.appendChild(createLabelInput('upload', 'Upload', 'Upload'));
-    labelsDiv.appendChild(createLabelInput('ping', 'Ping', 'Ping'));
-    labelsDiv.appendChild(createLabelInput('jitter', 'Jitter', 'Jitter'));
-    labelsDiv.appendChild(createLabelInput('grade', 'Grade', 'Grade'));
+    labelsDiv.appendChild(createLabelInput('download'));
+    labelsDiv.appendChild(createLabelInput('upload'));
+    labelsDiv.appendChild(createLabelInput('ping'));
+    labelsDiv.appendChild(createLabelInput('jitter'));
+    labelsDiv.appendChild(createLabelInput('grade'));
     container.appendChild(labelsDiv);
 
     // Entities Section
     const entitiesDiv = document.createElement('div');
     entitiesDiv.style.cssText = "border: 1px solid var(--divider-color, #e0e0e0); border-radius: 8px; padding: 10px; background: var(--card-background-color, rgba(0,0,0,0.2));";
-    entitiesDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">Entities</div>`;
+    entitiesDiv.innerHTML = `<div style="font-weight: 500; margin-bottom: 10px; color: var(--primary-text-color); font-size: 14px;">${t('editor_entities')}</div>`;
 
     const createPicker = (key, label) => {
       const div = document.createElement('div');
@@ -832,15 +839,15 @@ class OoklaSpeedtestCardEditor extends HTMLElement {
     };
 
     const entityFields = [
-      { key: 'download', label: 'Download Speed' },
-      { key: 'upload', label: 'Upload Speed' },
-      { key: 'ping', label: 'Ping Latency' },
-      { key: 'jitter', label: 'Jitter' },
-      { key: 'grade', label: 'Bufferbloat Grade' },
-      { key: 'isp', label: 'ISP Name' },
-      { key: 'server', label: 'Server Name' },
-      { key: 'last_test', label: 'Last Test Time' },
-      { key: 'result_url', label: 'Result URL' }
+      { key: 'download', label: t('editor_download_speed') },
+      { key: 'upload', label: t('editor_upload_speed') },
+      { key: 'ping', label: t('editor_ping_latency') },
+      { key: 'jitter', label: t('jitter') },
+      { key: 'grade', label: t('editor_bufferbloat_grade') },
+      { key: 'isp', label: t('editor_isp_name') },
+      { key: 'server', label: t('editor_server_name') },
+      { key: 'last_test', label: t('editor_last_test_time') },
+      { key: 'result_url', label: t('editor_result_url') }
     ];
 
     entityFields.forEach(f => entitiesDiv.appendChild(createPicker(f.key, f.label)));

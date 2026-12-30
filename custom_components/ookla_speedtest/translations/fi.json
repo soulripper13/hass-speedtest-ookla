@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Määritä Ookla Speedtest",
+        "description": "Ota Ookla Speedtest -integraatio käyttöön internetyhteytesi nopeuden seuraamiseksi.",
+        "data": {
+          "server_id": "Speedtest-palvelin",
+          "manual_server_id": "Manuaalinen palvelintunnus",
+          "manual": "Manuaalinen tila",
+          "source_interface": "Lähdeverkkoliitäntä",
+          "source_ip": "Lähde-IP-osoite",
+          "scan_interval": "Skannausväli",
+          "start_time": "Aloitusaika",
+          "isp_dl_speed": "Operaattorin latausnopeus (Mbit/s)",
+          "isp_ul_speed": "Operaattorin lähetysnopeus (Mbit/s)",
+          "enable_latency": "Ota laajennetut viivesensorit käyttöön",
+          "enable_compliance": "Ota vakauden ja sopimusvastaavuuden sensorit käyttöön",
+          "fallback_to_closest": "Vaihda lähimpään palvelimeen virhetilanteessa",
+          "auto_register_cards": "Asenna ja rekisteröi Lovelace-kortit"
+        },
+        "data_description": {
+          "server_id": "Valitse palvelin, jota vastaan testi ajetaan. \"Closest Server\" valitsee automaattisesti lähimmän palvelimen. Palvelimet on järjestetty etäisyyden mukaan.",
+          "manual_server_id": "Syötä tietty palvelimen ID-numero (käytetään vain, jos yllä on valittu \"Manual Server ID\"). Palvelintunnukset löydät osoitteesta speedtest.net/servers.",
+          "manual": "Kun käytössä, nopeustestit ajetaan vain, kun ne käynnistetään manuaalisesti \"run_speedtest\"-palvelulla. Kun pois käytöstä, testit ajetaan automaattisesti skannausvälin mukaisesti.",
+          "source_interface": "Valinnainen: Sido testit tiettyyn verkkoliitäntään, kuten eth0 tai wlan0.",
+          "source_ip": "Valinnainen: Sido testit tiettyyn paikalliseen lähde-IP-osoitteeseen, kuten 192.168.1.10.",
+          "scan_interval": "Kuinka usein nopeustestit ajetaan automaattisesti. Oletus on 24 tuntia. Koskee vain tilannetta, jossa manuaalinen tila on pois käytöstä. Pienemmät arvot kuluttavat enemmän kaistanleveyttä.",
+          "start_time": "Valinnainen: Kellonaika aikataulun tahdistamiseen (esim. \"14:00\"). Jos asetettu, ensimmäinen testi ajetaan tähän aikaan ja sen jälkeen jokaisen skannausvälin kuluttua. Hyödyllinen asetukselle \"tasatunnein\" (aseta 00:00 ja väliksi 1 tunti).",
+          "isp_dl_speed": "Valinnainen: Internet-operaattorisi lupaama latausnopeus. Käytetään sopimusvastaavuuden (%) laskemiseen.",
+          "isp_ul_speed": "Valinnainen: Internet-operaattorisi lupaama lähetysnopeus. Käytetään sopimusvastaavuuden (%) laskemiseen.",
+          "enable_latency": "Jos käytössä, luo lisäsensoreita yksityiskohtaisille viivetilastoille (min/max/iqm) pingille, lataukselle ja lähetykselle.",
+          "enable_compliance": "Jos käytössä, luo sensorit sopimusvastaavuudelle % (vaatii yllä olevat operaattorin nopeudet) ja jitter-tilastoille.",
+          "fallback_to_closest": "Kun käytössä tietyn palvelimen kanssa, jokainen testi yrittää ensin valittua palvelinta. Jos Ookla ilmoittaa sen olevan poissa käytöstä, testi ajetaan uudelleen lähimmällä palvelimella.",
+          "auto_register_cards": "Kun käytössä, mukana toimitetut koontinäytön korttitiedostot kopioidaan automaattisesti hakemistoon /config/www/ookla_speedtest ja rekisteröidään Lovelace-koontinäytön resursseiksi. Kun pois käytöstä, korttitiedostot ja resurssit poistetaan."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Syötä kelvollinen numeerinen palvelintunnus",
+      "server_id": "Virheellinen palvelintunnus valittu",
+      "source_ip": "Syötä kelvollinen IP-osoite"
+    },
+    "abort": {
+      "single_instance_allowed": "Vain yksi ilmentymä on sallittu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest -asetukset",
+        "description": "Päivitä Ookla Speedtest -määritykset. Muutokset lataavat integraation uudelleen.",
+        "data": {
+          "server_id": "Speedtest-palvelin",
+          "manual_server_id": "Manuaalinen palvelintunnus",
+          "manual": "Manuaalinen tila",
+          "source_interface": "Lähdeverkkoliitäntä",
+          "source_ip": "Lähde-IP-osoite",
+          "scan_interval": "Skannausväli",
+          "start_time": "Aloitusaika",
+          "isp_dl_speed": "Operaattorin latausnopeus (Mbit/s)",
+          "isp_ul_speed": "Operaattorin lähetysnopeus (Mbit/s)",
+          "enable_latency": "Ota laajennetut viivesensorit käyttöön",
+          "enable_compliance": "Ota vakauden ja sopimusvastaavuuden sensorit käyttöön",
+          "fallback_to_closest": "Vaihda lähimpään palvelimeen virhetilanteessa",
+          "auto_register_cards": "Asenna ja rekisteröi Lovelace-kortit"
+        },
+        "data_description": {
+          "server_id": "Valitse palvelin, jota vastaan testi ajetaan. \"Closest Server\" valitsee automaattisesti lähimmän palvelimen. Palvelimet on järjestetty etäisyyden mukaan.",
+          "manual_server_id": "Syötä tietty palvelimen ID-numero (käytetään vain, jos yllä on valittu \"Manual Server ID\"). Palvelintunnukset löydät osoitteesta speedtest.net/servers.",
+          "manual": "Kun käytössä, nopeustestit ajetaan vain, kun ne käynnistetään manuaalisesti \"run_speedtest\"-palvelulla. Kun pois käytöstä, testit ajetaan automaattisesti skannausvälin mukaisesti.",
+          "source_interface": "Valinnainen: Sido testit tiettyyn verkkoliitäntään, kuten eth0 tai wlan0.",
+          "source_ip": "Valinnainen: Sido testit tiettyyn paikalliseen lähde-IP-osoitteeseen, kuten 192.168.1.10.",
+          "scan_interval": "Kuinka usein nopeustestit ajetaan automaattisesti. Oletus on 24 tuntia. Koskee vain tilannetta, jossa manuaalinen tila on pois käytöstä. Pienemmät arvot kuluttavat enemmän kaistanleveyttä.",
+          "start_time": "Valinnainen: Kellonaika aikataulun tahdistamiseen (esim. \"14:00\"). Jos asetettu, ensimmäinen testi ajetaan tähän aikaan ja sen jälkeen jokaisen skannausvälin kuluttua. Hyödyllinen asetukselle \"tasatunnein\" (aseta 00:00 ja väliksi 1 tunti).",
+          "isp_dl_speed": "Valinnainen: Internet-operaattorisi lupaama latausnopeus. Käytetään sopimusvastaavuuden (%) laskemiseen.",
+          "isp_ul_speed": "Valinnainen: Internet-operaattorisi lupaama lähetysnopeus. Käytetään sopimusvastaavuuden (%) laskemiseen.",
+          "enable_latency": "Jos käytössä, luo lisäsensoreita yksityiskohtaisille viivetilastoille (min/max/iqm) pingille, lataukselle ja lähetykselle.",
+          "enable_compliance": "Jos käytössä, luo sensorit sopimusvastaavuudelle % (vaatii yllä olevat operaattorin nopeudet) ja jitter-tilastoille.",
+          "fallback_to_closest": "Kun käytössä tietyn palvelimen kanssa, jokainen testi yrittää ensin valittua palvelinta. Jos Ookla ilmoittaa sen olevan poissa käytöstä, testi ajetaan uudelleen lähimmällä palvelimella.",
+          "auto_register_cards": "Kun käytössä, mukana toimitetut koontinäytön korttitiedostot kopioidaan automaattisesti hakemistoon /config/www/ookla_speedtest ja rekisteröidään Lovelace-koontinäytön resursseiksi. Kun pois käytöstä, korttitiedostot ja resurssit poistetaan."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Syötä kelvollinen numeerinen palvelintunnus",
+      "server_id": "Virheellinen palvelintunnus valittu",
+      "source_ip": "Syötä kelvollinen IP-osoite"
+    }
+  }
+}

@@ -1,4 +1,91 @@
 {
-  "config": {"step": {"user": {"title": "Configurer Ookla Speedtest", "description": "Configurez l’intégration Ookla Speedtest pour surveiller la vitesse de votre connexion Internet."}}},
-  "options": {"step": {"init": {"title": "Options d’Ookla Speedtest", "description": "Mettez à jour la configuration. Les modifications rechargeront l’intégration."}}}
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer Ookla Speedtest",
+        "description": "Configurez l’intégration Ookla Speedtest pour surveiller la vitesse de votre connexion Internet.",
+        "data": {
+          "server_id": "Serveur Speedtest",
+          "manual_server_id": "ID de serveur manuel",
+          "manual": "Mode manuel",
+          "source_interface": "Interface source",
+          "source_ip": "Adresse IP source",
+          "scan_interval": "Intervalle d’analyse",
+          "start_time": "Heure de début",
+          "isp_dl_speed": "Débit descendant FAI (Mbit/s)",
+          "isp_ul_speed": "Débit montant FAI (Mbit/s)",
+          "enable_latency": "Activer les capteurs de latence étendus",
+          "enable_compliance": "Activer les capteurs de stabilité et de conformité",
+          "fallback_to_closest": "Basculer vers le serveur le plus proche",
+          "auto_register_cards": "Installer et enregistrer les cartes Lovelace"
+        },
+        "data_description": {
+          "server_id": "Choisissez le serveur utilisé pour le test. « Closest Server » sélectionne automatiquement le serveur le plus proche. Les serveurs sont triés par distance.",
+          "manual_server_id": "Saisissez un numéro d’ID de serveur spécifique (utilisé uniquement si « Manual Server ID » est sélectionné ci-dessus). Trouvez les ID de serveur sur speedtest.net/servers.",
+          "manual": "Lorsque cette option est activée, les tests de débit ne s’exécutent que lorsqu’ils sont déclenchés manuellement via le service « run_speedtest ». Lorsqu’elle est désactivée, les tests s’exécutent automatiquement selon l’intervalle d’analyse.",
+          "source_interface": "Facultatif : associez les tests à un nom d’interface réseau spécifique, tel que eth0 ou wlan0.",
+          "source_ip": "Facultatif : associez les tests à une adresse IP source locale spécifique, telle que 192.168.1.10.",
+          "scan_interval": "Fréquence d’exécution automatique des tests de débit. La valeur par défaut est de 24 heures. S’applique uniquement lorsque le mode manuel est désactivé. Des valeurs plus basses consomment davantage de bande passante.",
+          "start_time": "Facultatif : heure d’alignement de la planification (par exemple, « 14:00 »). Si définie, le premier test s’exécute à cette heure, puis à chaque « Intervalle d’analyse ». Utile pour « toutes les heures pile » (définissez 00:00 et un intervalle d’une heure).",
+          "isp_dl_speed": "Facultatif : votre débit descendant contractuel auprès de votre FAI. Utilisé pour calculer le « % de conformité au forfait ».",
+          "isp_ul_speed": "Facultatif : votre débit montant contractuel auprès de votre FAI. Utilisé pour calculer le « % de conformité au forfait ».",
+          "enable_latency": "Si cette option est activée, crée des capteurs supplémentaires pour les statistiques détaillées de latence (min/max/iqm) pour le ping, le téléchargement et l’envoi.",
+          "enable_compliance": "Si cette option est activée, crée des capteurs pour le % de conformité au forfait (nécessite les débits FAI ci-dessus) et les statistiques de gigue.",
+          "fallback_to_closest": "Lorsque cette option est activée avec un serveur spécifique, chaque test essaie d’abord ce serveur. Si Ookla le signale comme indisponible, le test est relancé avec le serveur le plus proche.",
+          "auto_register_cards": "Lorsque cette option est activée, les fichiers de cartes de tableau de bord fournis sont automatiquement copiés dans /config/www/ookla_speedtest et enregistrés comme ressources du tableau de bord Lovelace. Lorsqu’elle est désactivée, les fichiers de cartes et les ressources sont supprimés."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Veuillez saisir un ID de serveur numérique valide",
+      "server_id": "ID de serveur sélectionné non valide",
+      "source_ip": "Veuillez saisir une adresse IP valide"
+    },
+    "abort": {
+      "single_instance_allowed": "Une seule instance est autorisée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options d’Ookla Speedtest",
+        "description": "Mettez à jour la configuration. Les modifications rechargeront l’intégration.",
+        "data": {
+          "server_id": "Serveur Speedtest",
+          "manual_server_id": "ID de serveur manuel",
+          "manual": "Mode manuel",
+          "source_interface": "Interface source",
+          "source_ip": "Adresse IP source",
+          "scan_interval": "Intervalle d’analyse",
+          "start_time": "Heure de début",
+          "isp_dl_speed": "Débit descendant FAI (Mbit/s)",
+          "isp_ul_speed": "Débit montant FAI (Mbit/s)",
+          "enable_latency": "Activer les capteurs de latence étendus",
+          "enable_compliance": "Activer les capteurs de stabilité et de conformité",
+          "fallback_to_closest": "Basculer vers le serveur le plus proche",
+          "auto_register_cards": "Installer et enregistrer les cartes Lovelace"
+        },
+        "data_description": {
+          "server_id": "Choisissez le serveur utilisé pour le test. « Closest Server » sélectionne automatiquement le serveur le plus proche. Les serveurs sont triés par distance.",
+          "manual_server_id": "Saisissez un numéro d’ID de serveur spécifique (utilisé uniquement si « Manual Server ID » est sélectionné ci-dessus). Trouvez les ID de serveur sur speedtest.net/servers.",
+          "manual": "Lorsque cette option est activée, les tests de débit ne s’exécutent que lorsqu’ils sont déclenchés manuellement via le service « run_speedtest ». Lorsqu’elle est désactivée, les tests s’exécutent automatiquement selon l’intervalle d’analyse.",
+          "source_interface": "Facultatif : associez les tests à un nom d’interface réseau spécifique, tel que eth0 ou wlan0.",
+          "source_ip": "Facultatif : associez les tests à une adresse IP source locale spécifique, telle que 192.168.1.10.",
+          "scan_interval": "Fréquence d’exécution automatique des tests de débit. La valeur par défaut est de 24 heures. S’applique uniquement lorsque le mode manuel est désactivé. Des valeurs plus basses consomment davantage de bande passante.",
+          "start_time": "Facultatif : heure d’alignement de la planification (par exemple, « 14:00 »). Si définie, le premier test s’exécute à cette heure, puis à chaque « Intervalle d’analyse ». Utile pour « toutes les heures pile » (définissez 00:00 et un intervalle d’une heure).",
+          "isp_dl_speed": "Facultatif : votre débit descendant contractuel auprès de votre FAI. Utilisé pour calculer le « % de conformité au forfait ».",
+          "isp_ul_speed": "Facultatif : votre débit montant contractuel auprès de votre FAI. Utilisé pour calculer le « % de conformité au forfait ».",
+          "enable_latency": "Si cette option est activée, crée des capteurs supplémentaires pour les statistiques détaillées de latence (min/max/iqm) pour le ping, le téléchargement et l’envoi.",
+          "enable_compliance": "Si cette option est activée, crée des capteurs pour le % de conformité au forfait (nécessite les débits FAI ci-dessus) et les statistiques de gigue.",
+          "fallback_to_closest": "Lorsque cette option est activée avec un serveur spécifique, chaque test essaie d’abord ce serveur. Si Ookla le signale comme indisponible, le test est relancé avec le serveur le plus proche.",
+          "auto_register_cards": "Lorsque cette option est activée, les fichiers de cartes de tableau de bord fournis sont automatiquement copiés dans /config/www/ookla_speedtest et enregistrés comme ressources du tableau de bord Lovelace. Lorsqu’elle est désactivée, les fichiers de cartes et les ressources sont supprimés."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Veuillez saisir un ID de serveur numérique valide",
+      "server_id": "ID de serveur sélectionné non valide",
+      "source_ip": "Veuillez saisir une adresse IP valide"
+    }
+  }
 }

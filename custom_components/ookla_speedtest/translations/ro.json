@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurare Ookla Speedtest",
+        "description": "Configurați integrarea Ookla Speedtest pentru a monitoriza viteza conexiunii dvs. la internet.",
+        "data": {
+          "server_id": "Server Speedtest",
+          "manual_server_id": "ID server manual",
+          "manual": "Mod manual",
+          "source_interface": "Interfață sursă",
+          "source_ip": "Adresă IP sursă",
+          "scan_interval": "Interval de scanare",
+          "start_time": "Ora de început",
+          "isp_dl_speed": "Viteză de descărcare ISP (Mbit/s)",
+          "isp_ul_speed": "Viteză de încărcare ISP (Mbit/s)",
+          "enable_latency": "Activează senzorii extinși de latență",
+          "enable_compliance": "Activează senzorii de stabilitate și conformitate",
+          "fallback_to_closest": "Revenire la cel mai apropiat server",
+          "auto_register_cards": "Instalează și înregistrează cardurile Lovelace"
+        },
+        "data_description": {
+          "server_id": "Alegeți serverul pentru testare. „Closest Server” selectează automat cel mai apropiat server. Serverele sunt sortate după distanță.",
+          "manual_server_id": "Introduceți un număr specific de ID de server (utilizat doar dacă „Manual Server ID” este selectat mai sus). Găsiți ID-urile serverelor pe speedtest.net/servers.",
+          "manual": "Când este activat, testele de viteză vor rula doar atunci când sunt declanșate manual prin serviciul „run_speedtest”. Când este dezactivat, testele rulează automat pe baza intervalului de scanare.",
+          "source_interface": "Opțional: Asociați testele cu un anumit nume de interfață de rețea, cum ar fi eth0 sau wlan0.",
+          "source_ip": "Opțional: Asociați testele cu o anumită adresă IP sursă locală, cum ar fi 192.168.1.10.",
+          "scan_interval": "Cât de des să ruleze automat testele de viteză. Valoarea implicită este 24 de ore. Se aplică doar când Modul manual este dezactivat. Valorile mai mici vor utiliza mai multă lățime de bandă.",
+          "start_time": "Opțional: Ora pentru alinierea programului (de ex., „14:00”). Dacă este setată, primul test rulează la această oră, apoi la fiecare „Interval de scanare”. Util pentru „la fiecare oră fixă” (setați 00:00 și interval 1 oră).",
+          "isp_dl_speed": "Opțional: Viteza dvs. nominală de descărcare de la ISP. Utilizată pentru a calcula „Conformitate plan %”.",
+          "isp_ul_speed": "Opțional: Viteza dvs. nominală de încărcare de la ISP. Utilizată pentru a calcula „Conformitate plan %”.",
+          "enable_latency": "Dacă este activat, creează senzori suplimentari pentru statistici detaliate de latență (min/max/iqm) pentru Ping, Descărcare și Încărcare.",
+          "enable_compliance": "Dacă este activat, creează senzori pentru Conformitate plan % (necesită vitezele ISP de mai sus) și statistici Jitter.",
+          "fallback_to_closest": "Când este activat împreună cu un server specific, fiecare test încearcă mai întâi acel server. Dacă Ookla raportează că este indisponibil, testul reîncearcă folosind cel mai apropiat server.",
+          "auto_register_cards": "Când este activat, fișierele de carduri pentru panoul de control incluse sunt copiate automat în /config/www/ookla_speedtest și înregistrate ca resurse Lovelace. Când este dezactivat, fișierele cardurilor și resursele sunt eliminate."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Vă rugăm să introduceți un ID numeric valid pentru server",
+      "server_id": "ID de server selectat nevalid",
+      "source_ip": "Vă rugăm să introduceți o adresă IP validă"
+    },
+    "abort": {
+      "single_instance_allowed": "Este permisă o singură instanță."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni Ookla Speedtest",
+        "description": "Actualizați configurația Ookla Speedtest. Modificările vor reîncărca integrarea.",
+        "data": {
+          "server_id": "Server Speedtest",
+          "manual_server_id": "ID server manual",
+          "manual": "Mod manual",
+          "source_interface": "Interfață sursă",
+          "source_ip": "Adresă IP sursă",
+          "scan_interval": "Interval de scanare",
+          "start_time": "Ora de început",
+          "isp_dl_speed": "Viteză de descărcare ISP (Mbit/s)",
+          "isp_ul_speed": "Viteză de încărcare ISP (Mbit/s)",
+          "enable_latency": "Activează senzorii extinși de latență",
+          "enable_compliance": "Activează senzorii de stabilitate și conformitate",
+          "fallback_to_closest": "Revenire la cel mai apropiat server",
+          "auto_register_cards": "Instalează și înregistrează cardurile Lovelace"
+        },
+        "data_description": {
+          "server_id": "Alegeți serverul pentru testare. „Closest Server” selectează automat cel mai apropiat server. Serverele sunt sortate după distanță.",
+          "manual_server_id": "Introduceți un număr specific de ID de server (utilizat doar dacă „Manual Server ID” este selectat mai sus). Găsiți ID-urile serverelor pe speedtest.net/servers.",
+          "manual": "Când este activat, testele de viteză vor rula doar atunci când sunt declanșate manual prin serviciul „run_speedtest”. Când este dezactivat, testele rulează automat pe baza intervalului de scanare.",
+          "source_interface": "Opțional: Asociați testele cu un anumit nume de interfață de rețea, cum ar fi eth0 sau wlan0.",
+          "source_ip": "Opțional: Asociați testele cu o anumită adresă IP sursă locală, cum ar fi 192.168.1.10.",
+          "scan_interval": "Cât de des să ruleze automat testele de viteză. Valoarea implicită este 24 de ore. Se aplică doar când Modul manual este dezactivat. Valorile mai mici vor utiliza mai multă lățime de bandă.",
+          "start_time": "Opțional: Ora pentru alinierea programului (de ex., „14:00”). Dacă este setată, primul test rulează la această oră, apoi la fiecare „Interval de scanare”. Util pentru „la fiecare oră fixă” (setați 00:00 și interval 1 oră).",
+          "isp_dl_speed": "Opțional: Viteza dvs. nominală de descărcare de la ISP. Utilizată pentru a calcula „Conformitate plan %”.",
+          "isp_ul_speed": "Opțional: Viteza dvs. nominală de încărcare de la ISP. Utilizată pentru a calcula „Conformitate plan %”.",
+          "enable_latency": "Dacă este activat, creează senzori suplimentari pentru statistici detaliate de latență (min/max/iqm) pentru Ping, Descărcare și Încărcare.",
+          "enable_compliance": "Dacă este activat, creează senzori pentru Conformitate plan % (necesită vitezele ISP de mai sus) și statistici Jitter.",
+          "fallback_to_closest": "Când este activat împreună cu un server specific, fiecare test încearcă mai întâi acel server. Dacă Ookla raportează că este indisponibil, testul reîncearcă folosind cel mai apropiat server.",
+          "auto_register_cards": "Când este activat, fișierele de carduri pentru panoul de control incluse sunt copiate automat în /config/www/ookla_speedtest și înregistrate ca resurse Lovelace. Când este dezactivat, fișierele cardurilor și resursele sunt eliminate."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Vă rugăm să introduceți un ID numeric valid pentru server",
+      "server_id": "ID de server selectat nevalid",
+      "source_ip": "Vă rugăm să introduceți o adresă IP validă"
+    }
+  }
+}

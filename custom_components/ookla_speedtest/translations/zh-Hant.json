@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "設定 Ookla Speedtest",
+        "description": "設定 Ookla Speedtest 整合以監控您的網際網路連線速度。",
+        "data": {
+          "server_id": "Speedtest 伺服器",
+          "manual_server_id": "手動伺服器 ID",
+          "manual": "手動模式",
+          "source_interface": "來源網路介面",
+          "source_ip": "來源 IP 位址",
+          "scan_interval": "掃描間隔",
+          "start_time": "開始時間",
+          "isp_dl_speed": "ISP 下載速度 (Mbit/s)",
+          "isp_ul_speed": "ISP 上傳速度 (Mbit/s)",
+          "enable_latency": "啟用延伸延遲感測器",
+          "enable_compliance": "啟用穩定性與方案達標率感測器",
+          "fallback_to_closest": "容錯切換至最近伺服器",
+          "auto_register_cards": "安裝並註冊 Lovelace 卡片"
+        },
+        "data_description": {
+          "server_id": "選擇要測試的伺服器。「Closest Server」會自動選擇最近的伺服器。伺服器依距離排序。",
+          "manual_server_id": "輸入特定的伺服器 ID 編號（僅在上方選擇「Manual Server ID」時使用）。可在 speedtest.net/servers 查詢伺服器 ID。",
+          "manual": "啟用時，僅在透過「run_speedtest」服務手動觸發時執行速度測試。停用時，測試會依據掃描間隔自動執行。",
+          "source_interface": "選填：將測試繫結至特定的網路介面名稱，例如 eth0 或 wlan0。",
+          "source_ip": "選填：將測試繫結至特定的本機來源 IP 位址，例如 192.168.1.10。",
+          "scan_interval": "自動執行速度測試的頻率。預設為 24 小時。僅在停用手動模式時適用。較小的數值會消耗更多頻寬。",
+          "start_time": "選填：對齊排程的時間（例如「14:00」）。若已設定，首次測試會在此時間執行，之後每隔一個「掃描間隔」執行一次。適合用於「每小時整點執行」（設為 00:00 與間隔 1 小時）。",
+          "isp_dl_speed": "選填：您的網際網路服務業者額定下載速度。用於計算「方案達標率 %」。",
+          "isp_ul_speed": "選填：您的網際網路服務業者額定上傳速度。用於計算「方案達標率 %」。",
+          "enable_latency": "啟用後，將為 Ping、下載與上傳建立詳細延遲統計（最小值/最大值/iqm）的額外感測器。",
+          "enable_compliance": "啟用後，將建立方案達標率 %（需填寫上方 ISP 速度）與抖動統計感測器。",
+          "fallback_to_closest": "指定特定伺服器並啟用此選項時，每次測試會先嘗試該伺服器。若 Ookla 回報該伺服器無法使用，測試會改用最近的伺服器重試。",
+          "auto_register_cards": "啟用時，內建的儀表板卡片檔案會自動複製到 /config/www/ookla_speedtest 並註冊為 Lovelace 儀表板資源。停用時，將會移除卡片檔案與資源。"
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "請輸入有效的數字伺服器 ID",
+      "server_id": "選取了無效的伺服器 ID",
+      "source_ip": "請輸入有效的 IP 位址"
+    },
+    "abort": {
+      "single_instance_allowed": "僅允許單一執行個體。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest 選項",
+        "description": "更新您的 Ookla Speedtest 設定。變更後將會重新載入整合。",
+        "data": {
+          "server_id": "Speedtest 伺服器",
+          "manual_server_id": "手動伺服器 ID",
+          "manual": "手動模式",
+          "source_interface": "來源網路介面",
+          "source_ip": "來源 IP 位址",
+          "scan_interval": "掃描間隔",
+          "start_time": "開始時間",
+          "isp_dl_speed": "ISP 下載速度 (Mbit/s)",
+          "isp_ul_speed": "ISP 上傳速度 (Mbit/s)",
+          "enable_latency": "啟用延伸延遲感測器",
+          "enable_compliance": "啟用穩定性與方案達標率感測器",
+          "fallback_to_closest": "容錯切換至最近伺服器",
+          "auto_register_cards": "安裝並註冊 Lovelace 卡片"
+        },
+        "data_description": {
+          "server_id": "選擇要測試的伺服器。「Closest Server」會自動選擇最近的伺服器。伺服器依距離排序。",
+          "manual_server_id": "輸入特定的伺服器 ID 編號（僅在上方選擇「Manual Server ID」時使用）。可在 speedtest.net/servers 查詢伺服器 ID。",
+          "manual": "啟用時，僅在透過「run_speedtest」服務手動觸發時執行速度測試。停用時，測試會依據掃描間隔自動執行。",
+          "source_interface": "選填：將測試繫結至特定的網路介面名稱，例如 eth0 或 wlan0。",
+          "source_ip": "選填：將測試繫結至特定的本機來源 IP 位址，例如 192.168.1.10。",
+          "scan_interval": "自動執行速度測試的頻率。預設為 24 小時。僅在停用手動模式時適用。較小的數值會消耗更多頻寬。",
+          "start_time": "選填：對齊排程的時間（例如「14:00」）。若已設定，首次測試會在此時間執行，之後每隔一個「掃描間隔」執行一次。適合用於「每小時整點執行」（設為 00:00 與間隔 1 小時）。",
+          "isp_dl_speed": "選填：您的網際網路服務業者額定下載速度。用於計算「方案達標率 %」。",
+          "isp_ul_speed": "選填：您的網際網路服務業者額定上傳速度。用於計算「方案達標率 %」。",
+          "enable_latency": "啟用後，將為 Ping、下載與上傳建立詳細延遲統計（最小值/最大值/iqm）的額外感測器。",
+          "enable_compliance": "啟用後，將建立方案達標率 %（需填寫上方 ISP 速度）與抖動統計感測器。",
+          "fallback_to_closest": "指定特定伺服器並啟用此選項時，每次測試會先嘗試該伺服器。若 Ookla 回報該伺服器無法使用，測試會改用最近的伺服器重試。",
+          "auto_register_cards": "啟用時，內建的儀表板卡片檔案會自動複製到 /config/www/ookla_speedtest 並註冊為 Lovelace 儀表板資源。停用時，將會移除卡片檔案與資源。"
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "請輸入有效的數字伺服器 ID",
+      "server_id": "選取了無效的伺服器 ID",
+      "source_ip": "請輸入有效的 IP 位址"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ookla Speedtest Yapılandırması",
+        "description": "İnternet bağlantınızın hızını izlemek için Ookla Speedtest entegrasyonunu kurun.",
+        "data": {
+          "server_id": "Speedtest Sunucusu",
+          "manual_server_id": "Manuel Sunucu Kimliği",
+          "manual": "Manuel Mod",
+          "source_interface": "Kaynak Ağ Arayüzü",
+          "source_ip": "Kaynak IP Adresi",
+          "scan_interval": "Tarama Aralığı",
+          "start_time": "Başlangıç Saati",
+          "isp_dl_speed": "İSS İndirme Hızı (Mbit/s)",
+          "isp_ul_speed": "İSS Yükleme Hızı (Mbit/s)",
+          "enable_latency": "Genişletilmiş Gecikme Sensörlerini Etkinleştir",
+          "enable_compliance": "Kararlılık ve Tarife Uyum Sensörlerini Etkinleştir",
+          "fallback_to_closest": "En Yakın Sunucuya Geri Dön",
+          "auto_register_cards": "Lovelace Kartlarını Yükle ve Kaydet"
+        },
+        "data_description": {
+          "server_id": "Testin hangi sunucuya karşı yapılacağını seçin. 'Closest Server' otomatik olarak en yakın sunucuyu seçer. Sunucular mesafeye göre sıralanır.",
+          "manual_server_id": "Belirli bir sunucu kimlik numarası girin (yalnızca yukarıda 'Manual Server ID' seçiliyse kullanılır). Sunucu kimliklerini speedtest.net/servers adresinde bulabilirsiniz.",
+          "manual": "Etkinleştirildiğinde, hız testleri yalnızca 'run_speedtest' hizmeti aracılığıyla manuel olarak tetiklendiğinde çalışır. Devre dışı bırakıldığında, testler tarama aralığına göre otomatik olarak çalışır.",
+          "source_interface": "İsteğe bağlı: Testleri eth0 veya wlan0 gibi belirli bir ağ arayüzü adına bağlayın.",
+          "source_ip": "İsteğe bağlı: Testleri 192.168.1.10 gibi belirli bir yerel kaynak IP adresine bağlayın.",
+          "scan_interval": "Hız testlerinin ne sıklıkla otomatik çalıştırılacağı. Varsayılan 24 saattir. Yalnızca Manuel Mod devre dışıyken geçerlidir. Daha düşük değerler daha fazla bant genişliği kullanır.",
+          "start_time": "İsteğe bağlı: Zamanlamayı hizalama saati (ör. '14:00'). Ayarlanırsa ilk test bu saatte, ardından her 'Tarama Aralığı' süresinde çalışır. 'Her saat başı' için kullanışlıdır (00:00 ve 1 saat aralık ayarlayın).",
+          "isp_dl_speed": "İsteğe bağlı: İnternet servis sağlayıcınızın belirttiği indirme hızı. 'Tarife Uyumu %' hesaplaması için kullanılır.",
+          "isp_ul_speed": "İsteğe bağlı: İnternet servis sağlayıcınızın belirttiği yükleme hızı. 'Tarife Uyumu %' hesaplaması için kullanılır.",
+          "enable_latency": "Etkinleştirilirse Ping, İndirme ve Yükleme için ayrıntılı gecikme istatistikleri (min/maks/iqm) için ek sensörler oluşturur.",
+          "enable_compliance": "Etkinleştirilirse Tarife Uyumu % (yukarıdaki İSS hızlarını gerektirir) ve Jitter istatistikleri için sensörler oluşturur.",
+          "fallback_to_closest": "Belirli bir sunucuyla etkinleştirildiğinde, her test önce o sunucuyu dener. Ookla kullanılamadığını bildirirse, test en yakın sunucuyu kullanarak yeniden dener.",
+          "auto_register_cards": "Etkinleştirildiğinde, paketle gelen pano kartı dosyaları otomatik olarak /config/www/ookla_speedtest dizinine kopyalanır ve Lovelace pano kaynakları olarak kaydedilir. Devre dışı bırakıldığında kart dosyaları ve kaynaklar kaldırılır."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Lütfen geçerli bir sayısal sunucu kimliği girin",
+      "server_id": "Geçersiz sunucu kimliği seçildi",
+      "source_ip": "Lütfen geçerli bir IP adresi girin"
+    },
+    "abort": {
+      "single_instance_allowed": "Yalnızca tek bir örneğe izin verilir."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest Seçenekleri",
+        "description": "Ookla Speedtest yapılandırmanızı güncelleyin. Değişiklikler entegrasyonu yeniden yükleyecektir.",
+        "data": {
+          "server_id": "Speedtest Sunucusu",
+          "manual_server_id": "Manuel Sunucu Kimliği",
+          "manual": "Manuel Mod",
+          "source_interface": "Kaynak Ağ Arayüzü",
+          "source_ip": "Kaynak IP Adresi",
+          "scan_interval": "Tarama Aralığı",
+          "start_time": "Başlangıç Saati",
+          "isp_dl_speed": "İSS İndirme Hızı (Mbit/s)",
+          "isp_ul_speed": "İSS Yükleme Hızı (Mbit/s)",
+          "enable_latency": "Genişletilmiş Gecikme Sensörlerini Etkinleştir",
+          "enable_compliance": "Kararlılık ve Tarife Uyum Sensörlerini Etkinleştir",
+          "fallback_to_closest": "En Yakın Sunucuya Geri Dön",
+          "auto_register_cards": "Lovelace Kartlarını Yükle ve Kaydet"
+        },
+        "data_description": {
+          "server_id": "Testin hangi sunucuya karşı yapılacağını seçin. 'Closest Server' otomatik olarak en yakın sunucuyu seçer. Sunucular mesafeye göre sıralanır.",
+          "manual_server_id": "Belirli bir sunucu kimlik numarası girin (yalnızca yukarıda 'Manual Server ID' seçiliyse kullanılır). Sunucu kimliklerini speedtest.net/servers adresinde bulabilirsiniz.",
+          "manual": "Etkinleştirildiğinde, hız testleri yalnızca 'run_speedtest' hizmeti aracılığıyla manuel olarak tetiklendiğinde çalışır. Devre dışı bırakıldığında, testler tarama aralığına göre otomatik olarak çalışır.",
+          "source_interface": "İsteğe bağlı: Testleri eth0 veya wlan0 gibi belirli bir ağ arayüzü adına bağlayın.",
+          "source_ip": "İsteğe bağlı: Testleri 192.168.1.10 gibi belirli bir yerel kaynak IP adresine bağlayın.",
+          "scan_interval": "Hız testlerinin ne sıklıkla otomatik çalıştırılacağı. Varsayılan 24 saattir. Yalnızca Manuel Mod devre dışıyken geçerlidir. Daha düşük değerler daha fazla bant genişliği kullanır.",
+          "start_time": "İsteğe bağlı: Zamanlamayı hizalama saati (ör. '14:00'). Ayarlanırsa ilk test bu saatte, ardından her 'Tarama Aralığı' süresinde çalışır. 'Her saat başı' için kullanışlıdır (00:00 ve 1 saat aralık ayarlayın).",
+          "isp_dl_speed": "İsteğe bağlı: İnternet servis sağlayıcınızın belirttiği indirme hızı. 'Tarife Uyumu %' hesaplaması için kullanılır.",
+          "isp_ul_speed": "İsteğe bağlı: İnternet servis sağlayıcınızın belirttiği yükleme hızı. 'Tarife Uyumu %' hesaplaması için kullanılır.",
+          "enable_latency": "Etkinleştirilirse Ping, İndirme ve Yükleme için ayrıntılı gecikme istatistikleri (min/maks/iqm) için ek sensörler oluşturur.",
+          "enable_compliance": "Etkinleştirilirse Tarife Uyumu % (yukarıdaki İSS hızlarını gerektirir) ve Jitter istatistikleri için sensörler oluşturur.",
+          "fallback_to_closest": "Belirli bir sunucuyla etkinleştirildiğinde, her test önce o sunucuyu dener. Ookla kullanılamadığını bildirirse, test en yakın sunucuyu kullanarak yeniden dener.",
+          "auto_register_cards": "Etkinleştirildiğinde, paketle gelen pano kartı dosyaları otomatik olarak /config/www/ookla_speedtest dizinine kopyalanır ve Lovelace pano kaynakları olarak kaydedilir. Devre dışı bırakıldığında kart dosyaları ve kaynaklar kaldırılır."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Lütfen geçerli bir sayısal sunucu kimliği girin",
+      "server_id": "Geçersiz sunucu kimliği seçildi",
+      "source_ip": "Lütfen geçerli bir IP adresi girin"
+    }
+  }
+}

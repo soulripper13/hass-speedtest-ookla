@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "配置 Ookla Speedtest",
+        "description": "设置 Ookla Speedtest 集成以监控您的互联网连接速度。",
+        "data": {
+          "server_id": "Speedtest 服务器",
+          "manual_server_id": "手动服务器 ID",
+          "manual": "手动模式",
+          "source_interface": "源网络接口",
+          "source_ip": "源 IP 地址",
+          "scan_interval": "扫描间隔",
+          "start_time": "开始时间",
+          "isp_dl_speed": "运营商下载速度 (Mbit/s)",
+          "isp_ul_speed": "运营商上传速度 (Mbit/s)",
+          "enable_latency": "启用扩展延迟传感器",
+          "enable_compliance": "启用稳定性与达标率传感器",
+          "fallback_to_closest": "回退到最近服务器",
+          "auto_register_cards": "安装并注册 Lovelace 卡片"
+        },
+        "data_description": {
+          "server_id": "选择用于测速的服务器。“Closest Server”会自动选择最近的服务器。服务器按距离排序。",
+          "manual_server_id": "输入特定的服务器 ID 编号（仅在上方选择“Manual Server ID”时使用）。可在 speedtest.net/servers 查找服务器 ID。",
+          "manual": "启用后，仅在通过“run_speedtest”服务手动触发时运行测速。禁用后，将根据扫描间隔自动运行测速。",
+          "source_interface": "可选：将测速绑定到特定网络接口名称，例如 eth0 或 wlan0。",
+          "source_ip": "可选：将测速绑定到特定本地源 IP 地址，例如 192.168.1.10。",
+          "scan_interval": "自动运行测速的频率。默认为 24 小时。仅在禁用手动模式时适用。较小的数值会消耗更多带宽。",
+          "start_time": "可选：用于对齐计划任务的时间（例如“14:00”）。如果设置，首次测速将在该时间运行，之后每隔一个“扫描间隔”运行一次。适用于“每小时整点运行”（设置 00:00 和 1 小时制间隔）。",
+          "isp_dl_speed": "可选：您的互联网服务提供商标称下载速度。用于计算“套餐达标率 %”。",
+          "isp_ul_speed": "可选：您的互联网服务提供商标称上传速度。用于计算“套餐达标率 %”。",
+          "enable_latency": "启用后，将为 Ping、下载和上传的详细延迟统计（最小值/最大值/iqm）创建额外传感器。",
+          "enable_compliance": "启用后，将创建套餐达标率 %（需要配置上方的运营商速度）和抖动统计传感器。",
+          "fallback_to_closest": "指定特定服务器并启用此项时，每次测试会先尝试该服务器。如果 Ookla 报告该服务器不可用，则使用最近的服务器重试。",
+          "auto_register_cards": "启用后，内置的仪表盘卡片文件会自动复制到 /config/www/ookla_speedtest 并注册为 Lovelace 仪表盘资源。禁用后，卡片文件和资源将被移除。"
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "请输入有效的数字服务器 ID",
+      "server_id": "所选服务器 ID 无效",
+      "source_ip": "请输入有效的 IP 地址"
+    },
+    "abort": {
+      "single_instance_allowed": "仅允许添加一个实例。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest 选项",
+        "description": "更新您的 Ookla Speedtest 配置。更改后将重新加载该集成。",
+        "data": {
+          "server_id": "Speedtest 服务器",
+          "manual_server_id": "手动服务器 ID",
+          "manual": "手动模式",
+          "source_interface": "源网络接口",
+          "source_ip": "源 IP 地址",
+          "scan_interval": "扫描间隔",
+          "start_time": "开始时间",
+          "isp_dl_speed": "运营商下载速度 (Mbit/s)",
+          "isp_ul_speed": "运营商上传速度 (Mbit/s)",
+          "enable_latency": "启用扩展延迟传感器",
+          "enable_compliance": "启用稳定性与达标率传感器",
+          "fallback_to_closest": "回退到最近服务器",
+          "auto_register_cards": "安装并注册 Lovelace 卡片"
+        },
+        "data_description": {
+          "server_id": "选择用于测速的服务器。“Closest Server”会自动选择最近的服务器。服务器按距离排序。",
+          "manual_server_id": "输入特定的服务器 ID 编号（仅在上方选择“Manual Server ID”时使用）。可在 speedtest.net/servers 查找服务器 ID。",
+          "manual": "启用后，仅在通过“run_speedtest”服务手动触发时运行测速。禁用后，将根据扫描间隔自动运行测速。",
+          "source_interface": "可选：将测速绑定到特定网络接口名称，例如 eth0 或 wlan0。",
+          "source_ip": "可选：将测速绑定到特定本地源 IP 地址，例如 192.168.1.10。",
+          "scan_interval": "自动运行测速的频率。默认为 24 小时。仅在禁用手动模式时适用。较小的数值会消耗更多带宽。",
+          "start_time": "可选：用于对齐计划任务的时间（例如“14:00”）。如果设置，首次测速将在该时间运行，之后每隔一个“扫描间隔”运行一次。适用于“每小时整点运行”（设置 00:00 和 1 小时制间隔）。",
+          "isp_dl_speed": "可选：您的互联网服务提供商标称下载速度。用于计算“套餐达标率 %”。",
+          "isp_ul_speed": "可选：您的互联网服务提供商标称上传速度。用于计算“套餐达标率 %”。",
+          "enable_latency": "启用后，将为 Ping、下载和上传的详细延迟统计（最小值/最大值/iqm）创建额外传感器。",
+          "enable_compliance": "启用后，将创建套餐达标率 %（需要配置上方的运营商速度）和抖动统计传感器。",
+          "fallback_to_closest": "指定特定服务器并启用此项时，每次测试会先尝试该服务器。如果 Ookla 报告该服务器不可用，则使用最近的服务器重试。",
+          "auto_register_cards": "启用后，内置的仪表盘卡片文件会自动复制到 /config/www/ookla_speedtest 并注册为 Lovelace 仪表盘资源。禁用后，卡片文件和资源将被移除。"
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "请输入有效的数字服务器 ID",
+      "server_id": "所选服务器 ID 无效",
+      "source_ip": "请输入有效的 IP 地址"
+    }
+  }
+}

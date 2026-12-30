@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguracja Ookla Speedtest",
+        "description": "Skonfiguruj integrację Ookla Speedtest, aby monitorować prędkość połączenia internetowego.",
+        "data": {
+          "server_id": "Serwer Speedtest",
+          "manual_server_id": "Ręczny identyfikator serwera",
+          "manual": "Tryb ręczny",
+          "source_interface": "Interfejs źródłowy",
+          "source_ip": "Źródłowy adres IP",
+          "scan_interval": "Interwał skanowania",
+          "start_time": "Czas rozpoczęcia",
+          "isp_dl_speed": "Prędkość pobierania od dostawcy (Mbit/s)",
+          "isp_ul_speed": "Prędkość wysyłania do dostawcy (Mbit/s)",
+          "enable_latency": "Włącz rozszerzone sensory opóźnień",
+          "enable_compliance": "Włącz sensory stabilności i zgodności z planem",
+          "fallback_to_closest": "Przełącz na najbliższy serwer w razie błędu",
+          "auto_register_cards": "Zainstaluj i zarejestruj karty Lovelace"
+        },
+        "data_description": {
+          "server_id": "Wybierz serwer do testowania. „Closest Server” automatycznie wybiera najbliższy serwer. Serwery są posortowane według odległości.",
+          "manual_server_id": "Wprowadź konkretny numer ID serwera (używany tylko wtedy, gdy powyżej wybrano „Manual Server ID”). Identyfikatory serwerów można znaleźć na speedtest.net/servers.",
+          "manual": "Po włączeniu testy prędkości będą uruchamiane wyłącznie po ręcznym wywołaniu usługi „run_speedtest”. Po wyłączeniu testy uruchamiają się automatycznie zgodnie z interwałem skanowania.",
+          "source_interface": "Opcjonalnie: przypisz testy do konkretnej nazwy interfejsu sieciowego, np. eth0 lub wlan0.",
+          "source_ip": "Opcjonalnie: przypisz testy do konkretnego lokalnego źródłowego adresu IP, np. 192.168.1.10.",
+          "scan_interval": "Jak często automatycznie uruchamiać testy prędkości. Domyślnie 24 godziny. Dotyczy tylko sytuacji, gdy tryb ręczny jest wyłączony. Niższe wartości zużywają więcej transferu.",
+          "start_time": "Opcjonalnie: godzina wyrównania harmonogramu (np. „14:00”). Jeśli ustawiono, pierwszy test uruchamia się o tej godzinie, a kolejne co „Interwał skanowania”. Przydatne dla „co pełną godzinę” (ustaw 00:00 i interwał 1 godzina).",
+          "isp_dl_speed": "Opcjonalnie: deklarowana prędkość pobierania od dostawcy internetu (ISP). Służy do obliczania „% zgodności z planem”.",
+          "isp_ul_speed": "Opcjonalnie: deklarowana prędkość wysyłania od dostawcy internetu (ISP). Służy do obliczania „% zgodności z planem”.",
+          "enable_latency": "Po włączeniu tworzy dodatkowe sensory szczegółowych statystyk opóźnień (min/max/iqm) dla pingu, pobierania i wysyłania.",
+          "enable_compliance": "Po włączeniu tworzy sensory dla % zgodności z planem (wymaga powyższych prędkości ISP) oraz statystyk jittera.",
+          "fallback_to_closest": "Po włączeniu z konkretnym serwerem każdy test najpierw próbuje tego serwera. Jeśli Ookla zgłosi jego niedostępność, test jest ponawiany z najbliższym serwerem.",
+          "auto_register_cards": "Po włączeniu dołączone pliki kart pulpitu są automatycznie kopiowane do /config/www/ookla_speedtest i rejestrowane jako zasoby pulpitu Lovelace. Po wyłączeniu pliki kart i zasoby są usuwane."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Wprowadź prawidłowy numeryczny identyfikator serwera",
+      "server_id": "Wybrano nieprawidłowy identyfikator serwera",
+      "source_ip": "Wprowadź prawidłowy adres IP"
+    },
+    "abort": {
+      "single_instance_allowed": "Dozwolona jest tylko jedna instancja."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Ookla Speedtest",
+        "description": "Zaktualizuj konfigurację Ookla Speedtest. Zmiany spowodują ponowne załadowanie integracji.",
+        "data": {
+          "server_id": "Serwer Speedtest",
+          "manual_server_id": "Ręczny identyfikator serwera",
+          "manual": "Tryb ręczny",
+          "source_interface": "Interfejs źródłowy",
+          "source_ip": "Źródłowy adres IP",
+          "scan_interval": "Interwał skanowania",
+          "start_time": "Czas rozpoczęcia",
+          "isp_dl_speed": "Prędkość pobierania od dostawcy (Mbit/s)",
+          "isp_ul_speed": "Prędkość wysyłania do dostawcy (Mbit/s)",
+          "enable_latency": "Włącz rozszerzone sensory opóźnień",
+          "enable_compliance": "Włącz sensory stabilności i zgodności z planem",
+          "fallback_to_closest": "Przełącz na najbliższy serwer w razie błędu",
+          "auto_register_cards": "Zainstaluj i zarejestruj karty Lovelace"
+        },
+        "data_description": {
+          "server_id": "Wybierz serwer do testowania. „Closest Server” automatycznie wybiera najbliższy serwer. Serwery są posortowane według odległości.",
+          "manual_server_id": "Wprowadź konkretny numer ID serwera (używany tylko wtedy, gdy powyżej wybrano „Manual Server ID”). Identyfikatory serwerów można znaleźć na speedtest.net/servers.",
+          "manual": "Po włączeniu testy prędkości będą uruchamiane wyłącznie po ręcznym wywołaniu usługi „run_speedtest”. Po wyłączeniu testy uruchamiają się automatycznie zgodnie z interwałem skanowania.",
+          "source_interface": "Opcjonalnie: przypisz testy do konkretnej nazwy interfejsu sieciowego, np. eth0 lub wlan0.",
+          "source_ip": "Opcjonalnie: przypisz testy do konkretnego lokalnego źródłowego adresu IP, np. 192.168.1.10.",
+          "scan_interval": "Jak często automatycznie uruchamiać testy prędkości. Domyślnie 24 godziny. Dotyczy tylko sytuacji, gdy tryb ręczny jest wyłączony. Niższe wartości zużywają więcej transferu.",
+          "start_time": "Opcjonalnie: godzina wyrównania harmonogramu (np. „14:00”). Jeśli ustawiono, pierwszy test uruchamia się o tej godzinie, a kolejne co „Interwał skanowania”. Przydatne dla „co pełną godzinę” (ustaw 00:00 i interwał 1 godzina).",
+          "isp_dl_speed": "Opcjonalnie: deklarowana prędkość pobierania od dostawcy internetu (ISP). Służy do obliczania „% zgodności z planem”.",
+          "isp_ul_speed": "Opcjonalnie: deklarowana prędkość wysyłania od dostawcy internetu (ISP). Służy do obliczania „% zgodności z planem”.",
+          "enable_latency": "Po włączeniu tworzy dodatkowe sensory szczegółowych statystyk opóźnień (min/max/iqm) dla pingu, pobierania i wysyłania.",
+          "enable_compliance": "Po włączeniu tworzy sensory dla % zgodności z planem (wymaga powyższych prędkości ISP) oraz statystyk jittera.",
+          "fallback_to_closest": "Po włączeniu z konkretnym serwerem każdy test najpierw próbuje tego serwera. Jeśli Ookla zgłosi jego niedostępność, test jest ponawiany z najbliższym serwerem.",
+          "auto_register_cards": "Po włączeniu dołączone pliki kart pulpitu są automatycznie kopiowane do /config/www/ookla_speedtest i rejestrowane jako zasoby pulpitu Lovelace. Po wyłączeniu pliki kart i zasoby są usuwane."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Wprowadź prawidłowy numeryczny identyfikator serwera",
+      "server_id": "Wybrano nieprawidłowy identyfikator serwera",
+      "source_ip": "Wprowadź prawidłowy adres IP"
+    }
+  }
+}

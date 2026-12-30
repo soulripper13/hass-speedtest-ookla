@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar Ookla Speedtest",
+        "description": "Configure a integração Ookla Speedtest para monitorar a velocidade da sua conexão com a internet.",
+        "data": {
+          "server_id": "Servidor Speedtest",
+          "manual_server_id": "ID do servidor manual",
+          "manual": "Modo manual",
+          "source_interface": "Interface de origem",
+          "source_ip": "Endereço IP de origem",
+          "scan_interval": "Intervalo de verificação",
+          "start_time": "Horário de início",
+          "isp_dl_speed": "Velocidade de download do provedor (Mbit/s)",
+          "isp_ul_speed": "Velocidade de upload do provedor (Mbit/s)",
+          "enable_latency": "Ativar sensores estendidos de latência",
+          "enable_compliance": "Ativar sensores de estabilidade e conformidade",
+          "fallback_to_closest": "Recorrer ao servidor mais próximo",
+          "auto_register_cards": "Instalar e registrar cartões Lovelace"
+        },
+        "data_description": {
+          "server_id": "Escolha em qual servidor testar. 'Closest Server' seleciona automaticamente o servidor mais próximo. Os servidores são ordenados por distância.",
+          "manual_server_id": "Digite um número de ID de servidor específico (usado apenas se 'Manual Server ID' estiver selecionado acima). Encontre os IDs de servidor em speedtest.net/servers.",
+          "manual": "Quando ativado, os testes de velocidade só serão executados quando acionados manualmente pelo serviço 'run_speedtest'. Quando desativado, os testes são executados automaticamente com base no intervalo de verificação.",
+          "source_interface": "Opcional: vincule os testes a um nome de interface de rede específico, como eth0 ou wlan0.",
+          "source_ip": "Opcional: vincule os testes a um endereço IP de origem local específico, como 192.168.1.10.",
+          "scan_interval": "Com que frequência executar testes de velocidade automaticamente. O padrão é 24 horas. Aplica-se apenas quando o Modo manual está desativado. Valores menores consomem mais largura de banda.",
+          "start_time": "Opcional: horário para alinhar o agendamento (ex.: '14:00'). Se definido, o primeiro teste é executado nesse horário e depois a cada 'Intervalo de verificação'. Útil para 'toda hora cheia' (defina 00:00 e intervalo de 1 hora).",
+          "isp_dl_speed": "Opcional: a velocidade de download contratada com seu provedor. Usada para calcular a '% de conformidade do plano'.",
+          "isp_ul_speed": "Opcional: a velocidade de upload contratada com seu provedor. Usada para calcular a '% de conformidade do plano'.",
+          "enable_latency": "Se ativado, cria sensores adicionais para estatísticas detalhadas de latência (mín./máx./iqm) para Ping, Download e Upload.",
+          "enable_compliance": "Se ativado, cria sensores para a % de conformidade do plano (requer as velocidades do provedor acima) e estatísticas de jitter.",
+          "fallback_to_closest": "Quando ativado com um servidor específico, cada teste tenta esse servidor primeiro. Se a Ookla informar que está indisponível, o teste tenta novamente usando o servidor mais próximo.",
+          "auto_register_cards": "Quando ativado, os arquivos de cartões do painel incluídos são copiados automaticamente para /config/www/ookla_speedtest e registrados como recursos do painel Lovelace. Quando desativado, os arquivos dos cartões e os recursos são removidos."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Digite um ID de servidor numérico válido",
+      "server_id": "ID de servidor selecionado inválido",
+      "source_ip": "Digite um endereço IP válido"
+    },
+    "abort": {
+      "single_instance_allowed": "Apenas uma única instância é permitida."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Ookla Speedtest",
+        "description": "Atualize sua configuração do Ookla Speedtest. As alterações recarregarão a integração.",
+        "data": {
+          "server_id": "Servidor Speedtest",
+          "manual_server_id": "ID do servidor manual",
+          "manual": "Modo manual",
+          "source_interface": "Interface de origem",
+          "source_ip": "Endereço IP de origem",
+          "scan_interval": "Intervalo de verificação",
+          "start_time": "Horário de início",
+          "isp_dl_speed": "Velocidade de download do provedor (Mbit/s)",
+          "isp_ul_speed": "Velocidade de upload do provedor (Mbit/s)",
+          "enable_latency": "Ativar sensores estendidos de latência",
+          "enable_compliance": "Ativar sensores de estabilidade e conformidade",
+          "fallback_to_closest": "Recorrer ao servidor mais próximo",
+          "auto_register_cards": "Instalar e registrar cartões Lovelace"
+        },
+        "data_description": {
+          "server_id": "Escolha em qual servidor testar. 'Closest Server' seleciona automaticamente o servidor mais próximo. Os servidores são ordenados por distância.",
+          "manual_server_id": "Digite um número de ID de servidor específico (usado apenas se 'Manual Server ID' estiver selecionado acima). Encontre os IDs de servidor em speedtest.net/servers.",
+          "manual": "Quando ativado, os testes de velocidade só serão executados quando acionados manualmente pelo serviço 'run_speedtest'. Quando desativado, os testes são executados automaticamente com base no intervalo de verificação.",
+          "source_interface": "Opcional: vincule os testes a um nome de interface de rede específico, como eth0 ou wlan0.",
+          "source_ip": "Opcional: vincule os testes a um endereço IP de origem local específico, como 192.168.1.10.",
+          "scan_interval": "Com que frequência executar testes de velocidade automaticamente. O padrão é 24 horas. Aplica-se apenas quando o Modo manual está desativado. Valores menores consomem mais largura de banda.",
+          "start_time": "Opcional: horário para alinhar o agendamento (ex.: '14:00'). Se definido, o primeiro teste é executado nesse horário e depois a cada 'Intervalo de verificação'. Útil para 'toda hora cheia' (defina 00:00 e intervalo de 1 hora).",
+          "isp_dl_speed": "Opcional: a velocidade de download contratada com seu provedor. Usada para calcular a '% de conformidade do plano'.",
+          "isp_ul_speed": "Opcional: a velocidade de upload contratada com seu provedor. Usada para calcular a '% de conformidade do plano'.",
+          "enable_latency": "Se ativado, cria sensores adicionais para estatísticas detalhadas de latência (mín./máx./iqm) para Ping, Download e Upload.",
+          "enable_compliance": "Se ativado, cria sensores para a % de conformidade do plano (requer as velocidades do provedor acima) e estatísticas de jitter.",
+          "fallback_to_closest": "Quando ativado com um servidor específico, cada teste tenta esse servidor primeiro. Se a Ookla informar que está indisponível, o teste tenta novamente usando o servidor mais próximo.",
+          "auto_register_cards": "Quando ativado, os arquivos de cartões do painel incluídos são copiados automaticamente para /config/www/ookla_speedtest e registrados como recursos do painel Lovelace. Quando desativado, os arquivos dos cartões e os recursos são removidos."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Digite um ID de servidor numérico válido",
+      "server_id": "ID de servidor selecionado inválido",
+      "source_ip": "Digite um endereço IP válido"
+    }
+  }
+}

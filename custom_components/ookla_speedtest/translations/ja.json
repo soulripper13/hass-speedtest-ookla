@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ookla Speedtest の設定",
+        "description": "インターネット接続速度を監視するために Ookla Speedtest 統合を設定します。",
+        "data": {
+          "server_id": "Speedtest サーバー",
+          "manual_server_id": "手動サーバー ID",
+          "manual": "手動モード",
+          "source_interface": "送信元インターフェース",
+          "source_ip": "送信元 IP アドレス",
+          "scan_interval": "スキャン間隔",
+          "start_time": "開始時刻",
+          "isp_dl_speed": "ISP ダウンロード速度 (Mbit/s)",
+          "isp_ul_speed": "ISP アップロード速度 (Mbit/s)",
+          "enable_latency": "拡張レイテンシーセンサーを有効にする",
+          "enable_compliance": "安定性・契約速度達成率センサーを有効にする",
+          "fallback_to_closest": "最寄りサーバーへフォールバック",
+          "auto_register_cards": "Lovelace カードをインストールして登録"
+        },
+        "data_description": {
+          "server_id": "テスト対象のサーバーを選択します。「Closest Server」は最寄りのサーバーを自動選択します。サーバーは距離順に並んでいます。",
+          "manual_server_id": "特定のサーバー ID 番号を入力します（上で「Manual Server ID」を選択した場合のみ使用）。サーバー ID は speedtest.net/servers で確認できます。",
+          "manual": "有効にすると、「run_speedtest」サービスで手動実行したときのみ速度テストが行われます。無効にすると、スキャン間隔に基づいて自動的にテストが実行されます。",
+          "source_interface": "任意: eth0 や wlan0 など、特定のネットワークインターフェース名にテストをバインドします。",
+          "source_ip": "任意: 192.168.1.10 など、特定のローカル送信元 IP アドレスにテストをバインドします。",
+          "scan_interval": "速度テストを自動実行する頻度。デフォルトは 24 時間です。手動モードが無効のときのみ適用されます。値を小さくすると通信量が増えます。",
+          "start_time": "任意: スケジュールを揃える時刻（例: 「14:00」）。設定すると、最初のテストがこの時刻に実行され、その後は「スキャン間隔」ごとに実行されます。「毎時 00 分」に実行したい場合に便利です（00:00 と間隔 1 時間を設定）。",
+          "isp_dl_speed": "任意: ご契約 ISP の公称ダウンロード速度。「プラン準拠率 %」の計算に使用します。",
+          "isp_ul_speed": "任意: ご契約 ISP の公称アップロード速度。「プラン準拠率 %」の計算に使用します。",
+          "enable_latency": "有効にすると、Ping・ダウンロード・アップロードの詳細なレイテンシー統計（最小/最大/iqm）用の追加センサーを作成します。",
+          "enable_compliance": "有効にすると、プラン準拠率 %（上記の ISP 速度設定が必要）およびジッター統計用のセンサーを作成します。",
+          "fallback_to_closest": "特定のサーバーを指定して有効にすると、各テストはまずそのサーバーを試します。Ookla から利用不可と報告された場合、最寄りサーバーを使用して再試行します。",
+          "auto_register_cards": "有効にすると、同梱のダッシュボードカードファイルが /config/www/ookla_speedtest に自動コピーされ、Lovelace ダッシュボードリソースとして登録されます。無効にすると、カードファイルとリソースは削除されます。"
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "有効な数値のサーバー ID を入力してください",
+      "server_id": "無効なサーバー ID が選択されました",
+      "source_ip": "有効な IP アドレスを入力してください"
+    },
+    "abort": {
+      "single_instance_allowed": "設定できるインスタンスは 1 つのみです。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest オプション",
+        "description": "Ookla Speedtest の設定を更新します。変更すると統合が再読み込みされます。",
+        "data": {
+          "server_id": "Speedtest サーバー",
+          "manual_server_id": "手動サーバー ID",
+          "manual": "手動モード",
+          "source_interface": "送信元インターフェース",
+          "source_ip": "送信元 IP アドレス",
+          "scan_interval": "スキャン間隔",
+          "start_time": "開始時刻",
+          "isp_dl_speed": "ISP ダウンロード速度 (Mbit/s)",
+          "isp_ul_speed": "ISP アップロード速度 (Mbit/s)",
+          "enable_latency": "拡張レイテンシーセンサーを有効にする",
+          "enable_compliance": "安定性・契約速度達成率センサーを有効にする",
+          "fallback_to_closest": "最寄りサーバーへフォールバック",
+          "auto_register_cards": "Lovelace カードをインストールして登録"
+        },
+        "data_description": {
+          "server_id": "テスト対象のサーバーを選択します。「Closest Server」は最寄りのサーバーを自動選択します。サーバーは距離順に並んでいます。",
+          "manual_server_id": "特定のサーバー ID 番号を入力します（上で「Manual Server ID」を選択した場合のみ使用）。サーバー ID は speedtest.net/servers で確認できます。",
+          "manual": "有効にすると、「run_speedtest」サービスで手動実行したときのみ速度テストが行われます。無効にすると、スキャン間隔に基づいて自動的にテストが実行されます。",
+          "source_interface": "任意: eth0 や wlan0 など、特定のネットワークインターフェース名にテストをバインドします。",
+          "source_ip": "任意: 192.168.1.10 など、特定のローカル送信元 IP アドレスにテストをバインドします。",
+          "scan_interval": "速度テストを自動実行する頻度。デフォルトは 24 時間です。手動モードが無効のときのみ適用されます。値を小さくすると通信量が増えます。",
+          "start_time": "任意: スケジュールを揃える時刻（例: 「14:00」）。設定すると、最初のテストがこの時刻に実行され、その後は「スキャン間隔」ごとに実行されます。「毎時 00 分」に実行したい場合に便利です（00:00 と間隔 1 時間を設定）。",
+          "isp_dl_speed": "任意: ご契約 ISP の公称ダウンロード速度。「プラン準拠率 %」の計算に使用します。",
+          "isp_ul_speed": "任意: ご契約 ISP の公称アップロード速度。「プラン準拠率 %」の計算に使用します。",
+          "enable_latency": "有効にすると、Ping・ダウンロード・アップロードの詳細なレイテンシー統計（最小/最大/iqm）用の追加センサーを作成します。",
+          "enable_compliance": "有効にすると、プラン準拠率 %（上記の ISP 速度設定が必要）およびジッター統計用のセンサーを作成します。",
+          "fallback_to_closest": "特定のサーバーを指定して有効にすると、各テストはまずそのサーバーを試します。Ookla から利用不可と報告された場合、最寄りサーバーを使用して再試行します。",
+          "auto_register_cards": "有効にすると、同梱のダッシュボードカードファイルが /config/www/ookla_speedtest に自動コピーされ、Lovelace ダッシュボードリソースとして登録されます。無効にすると、カードファイルとリソースは削除されます。"
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "有効な数値のサーバー ID を入力してください",
+      "server_id": "無効なサーバー ID が選択されました",
+      "source_ip": "有効な IP アドレスを入力してください"
+    }
+  }
+}

@@ -1,4 +1,91 @@
 {
-  "config": {"step": {"user": {"title": "Ookla Speedtest configureren", "description": "Configureer de Ookla Speedtest-integratie om uw internetsnelheid te volgen."}}},
-  "options": {"step": {"init": {"title": "Ookla Speedtest-opties", "description": "Werk de configuratie bij. Wijzigingen laden de integratie opnieuw."}}}
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ookla Speedtest configureren",
+        "description": "Configureer de Ookla Speedtest-integratie om uw internetsnelheid te volgen.",
+        "data": {
+          "server_id": "Speedtest-server",
+          "manual_server_id": "Handmatige server-ID",
+          "manual": "Handmatige modus",
+          "source_interface": "Broninterface",
+          "source_ip": "Bron-IP-adres",
+          "scan_interval": "Scaninterval",
+          "start_time": "Starttijd",
+          "isp_dl_speed": "ISP-downloadsnelheid (Mbit/s)",
+          "isp_ul_speed": "ISP-uploadsnelheid (Mbit/s)",
+          "enable_latency": "Uitgebreide latentiesensoren inschakelen",
+          "enable_compliance": "Sensoren voor stabiliteit en naleving inschakelen",
+          "fallback_to_closest": "Terugvallen op dichtstbijzijnde server",
+          "auto_register_cards": "Lovelace-kaarten installeren en registreren"
+        },
+        "data_description": {
+          "server_id": "Kies tegen welke server u wilt testen. 'Closest Server' selecteert automatisch de dichtstbijzijnde server. Servers zijn gesorteerd op afstand.",
+          "manual_server_id": "Voer een specifiek server-ID-nummer in (alleen gebruikt als hierboven 'Manual Server ID' is geselecteerd). Vind server-ID's op speedtest.net/servers.",
+          "manual": "Indien ingeschakeld worden snelheidstests alleen uitgevoerd wanneer ze handmatig worden gestart via de service 'run_speedtest'. Indien uitgeschakeld worden tests automatisch uitgevoerd op basis van het scaninterval.",
+          "source_interface": "Optioneel: koppel tests aan een specifieke netwerkinterfacenaam, zoals eth0 of wlan0.",
+          "source_ip": "Optioneel: koppel tests aan een specifiek lokaal bron-IP-adres, zoals 192.168.1.10.",
+          "scan_interval": "Hoe vaak automatisch snelheidstests worden uitgevoerd. Standaard is 24 uur. Alleen van toepassing wanneer Handmatige modus is uitgeschakeld. Lagere waarden verbruiken meer bandbreedte.",
+          "start_time": "Optioneel: tijdstip om het schema op af te stemmen (bijv. '14:00'). Indien ingesteld wordt de eerste test op dit tijdstip uitgevoerd en daarna elk 'Scaninterval'. Handig voor 'elk heel uur' (stel 00:00 en interval 1 uur in).",
+          "isp_dl_speed": "Optioneel: uw opgegeven downloadsnelheid van uw internetprovider. Wordt gebruikt om 'Abonnementsnaleving %' te berekenen.",
+          "isp_ul_speed": "Optioneel: uw opgegeven uploadsnelheid van uw internetprovider. Wordt gebruikt om 'Abonnementsnaleving %' te berekenen.",
+          "enable_latency": "Indien ingeschakeld worden extra sensoren aangemaakt voor gedetailleerde latentiegegevens (min/max/iqm) voor Ping, Download en Upload.",
+          "enable_compliance": "Indien ingeschakeld worden sensoren aangemaakt voor Abonnementsnaleving % (vereist bovenstaande ISP-snelheden) en jittergegevens.",
+          "fallback_to_closest": "Indien ingeschakeld met een specifieke server probeert elke test eerst die server. Als Ookla meldt dat deze niet beschikbaar is, wordt de test opnieuw geprobeerd met de dichtstbijzijnde server.",
+          "auto_register_cards": "Indien ingeschakeld worden meegeleverde dashboardkaartbestanden automatisch gekopieerd naar /config/www/ookla_speedtest en geregistreerd als Lovelace-dashboardbronnen. Indien uitgeschakeld worden de kaartbestanden en bronnen verwijderd."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Voer een geldige numerieke server-ID in",
+      "server_id": "Ongeldige server-ID geselecteerd",
+      "source_ip": "Voer een geldig IP-adres in"
+    },
+    "abort": {
+      "single_instance_allowed": "Er is slechts één instantie toegestaan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest-opties",
+        "description": "Werk de configuratie bij. Wijzigingen laden de integratie opnieuw.",
+        "data": {
+          "server_id": "Speedtest-server",
+          "manual_server_id": "Handmatige server-ID",
+          "manual": "Handmatige modus",
+          "source_interface": "Broninterface",
+          "source_ip": "Bron-IP-adres",
+          "scan_interval": "Scaninterval",
+          "start_time": "Starttijd",
+          "isp_dl_speed": "ISP-downloadsnelheid (Mbit/s)",
+          "isp_ul_speed": "ISP-uploadsnelheid (Mbit/s)",
+          "enable_latency": "Uitgebreide latentiesensoren inschakelen",
+          "enable_compliance": "Sensoren voor stabiliteit en naleving inschakelen",
+          "fallback_to_closest": "Terugvallen op dichtstbijzijnde server",
+          "auto_register_cards": "Lovelace-kaarten installeren en registreren"
+        },
+        "data_description": {
+          "server_id": "Kies tegen welke server u wilt testen. 'Closest Server' selecteert automatisch de dichtstbijzijnde server. Servers zijn gesorteerd op afstand.",
+          "manual_server_id": "Voer een specifiek server-ID-nummer in (alleen gebruikt als hierboven 'Manual Server ID' is geselecteerd). Vind server-ID's op speedtest.net/servers.",
+          "manual": "Indien ingeschakeld worden snelheidstests alleen uitgevoerd wanneer ze handmatig worden gestart via de service 'run_speedtest'. Indien uitgeschakeld worden tests automatisch uitgevoerd op basis van het scaninterval.",
+          "source_interface": "Optioneel: koppel tests aan een specifieke netwerkinterfacenaam, zoals eth0 of wlan0.",
+          "source_ip": "Optioneel: koppel tests aan een specifiek lokaal bron-IP-adres, zoals 192.168.1.10.",
+          "scan_interval": "Hoe vaak automatisch snelheidstests worden uitgevoerd. Standaard is 24 uur. Alleen van toepassing wanneer Handmatige modus is uitgeschakeld. Lagere waarden verbruiken meer bandbreedte.",
+          "start_time": "Optioneel: tijdstip om het schema op af te stemmen (bijv. '14:00'). Indien ingesteld wordt de eerste test op dit tijdstip uitgevoerd en daarna elk 'Scaninterval'. Handig voor 'elk heel uur' (stel 00:00 en interval 1 uur in).",
+          "isp_dl_speed": "Optioneel: uw opgegeven downloadsnelheid van uw internetprovider. Wordt gebruikt om 'Abonnementsnaleving %' te berekenen.",
+          "isp_ul_speed": "Optioneel: uw opgegeven uploadsnelheid van uw internetprovider. Wordt gebruikt om 'Abonnementsnaleving %' te berekenen.",
+          "enable_latency": "Indien ingeschakeld worden extra sensoren aangemaakt voor gedetailleerde latentiegegevens (min/max/iqm) voor Ping, Download en Upload.",
+          "enable_compliance": "Indien ingeschakeld worden sensoren aangemaakt voor Abonnementsnaleving % (vereist bovenstaande ISP-snelheden) en jittergegevens.",
+          "fallback_to_closest": "Indien ingeschakeld met een specifieke server probeert elke test eerst die server. Als Ookla meldt dat deze niet beschikbaar is, wordt de test opnieuw geprobeerd met de dichtstbijzijnde server.",
+          "auto_register_cards": "Indien ingeschakeld worden meegeleverde dashboardkaartbestanden automatisch gekopieerd naar /config/www/ookla_speedtest en geregistreerd als Lovelace-dashboardbronnen. Indien uitgeschakeld worden de kaartbestanden en bronnen verwijderd."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Voer een geldige numerieke server-ID in",
+      "server_id": "Ongeldige server-ID geselecteerd",
+      "source_ip": "Voer een geldig IP-adres in"
+    }
+  }
 }

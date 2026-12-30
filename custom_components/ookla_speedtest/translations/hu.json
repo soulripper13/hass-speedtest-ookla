@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ookla Speedtest beállítása",
+        "description": "Állítsa be az Ookla Speedtest integrációt internetkapcsolata sebességének figyeléséhez.",
+        "data": {
+          "server_id": "Speedtest-szerver",
+          "manual_server_id": "Kézi szerverazonosító",
+          "manual": "Kézi mód",
+          "source_interface": "Forrás hálózati interfész",
+          "source_ip": "Forrás IP-cím",
+          "scan_interval": "Mérési időköz",
+          "start_time": "Kezdési időpont",
+          "isp_dl_speed": "Szolgáltatói letöltési sebesség (Mbit/s)",
+          "isp_ul_speed": "Szolgáltatói feltöltési sebesség (Mbit/s)",
+          "enable_latency": "Részletes késleltetési szenzorok engedélyezése",
+          "enable_compliance": "Stabilitási és díjcsomag-teljesítési szenzorok engedélyezése",
+          "fallback_to_closest": "Visszalépés a legközelebbi szerverre",
+          "auto_register_cards": "Lovelace-kártyák telepítése és regisztrálása"
+        },
+        "data_description": {
+          "server_id": "Válassza ki a teszteléshez használt szervert. A „Closest Server” automatikusan a legközelebbi szervert választja ki. A szerverek távolság szerint vannak rendezve.",
+          "manual_server_id": "Adjon meg egy konkrét szerverazonosító számot (csak akkor használatos, ha fent a „Manual Server ID” van kiválasztva). Szerverazonosítókat a speedtest.net/servers oldalon talál.",
+          "manual": "Ha engedélyezve van, a sebességtesztek csak akkor futnak le, amikor kézzel indítják őket a „run_speedtest” szolgáltatással. Ha le van tiltva, a tesztek automatikusan futnak a mérési időköz alapján.",
+          "source_interface": "Opcionális: A tesztek kötése egy adott hálózati interfész nevéhez, például eth0 vagy wlan0.",
+          "source_ip": "Opcionális: A tesztek kötése egy adott helyi forrás IP-címhez, például 192.168.1.10.",
+          "scan_interval": "Milyen gyakran fussanak le automatikusan a sebességtesztek. Az alapértelmezett 24 óra. Csak akkor érvényes, ha a kézi mód ki van kapcsolva. Az alacsonyabb értékek nagyobb sávszélességet használnak.",
+          "start_time": "Opcionális: Az ütemezés igazítására szolgáló időpont (pl. „14:00”). Ha meg van adva, az első teszt ebben az időpontban fut le, majd ezt követően minden mérési időközben. Hasznos az „órára pontosan minden órában” beállításhoz (állítsa 00:00-ra és 1 órás időközre).",
+          "isp_dl_speed": "Opcionális: Az internetszolgáltatója által garantált/névleges letöltési sebesség. A „Díjcsomag-teljesítés %” kiszámításához használatos.",
+          "isp_ul_speed": "Opcionális: Az internetszolgáltatója által garantált/névleges feltöltési sebesség. A „Díjcsomag-teljesítés %” kiszámításához használatos.",
+          "enable_latency": "Ha engedélyezve van, további szenzorokat hoz létre a ping, letöltés és feltöltés részletes késleltetési statisztikáihoz (min/max/iqm).",
+          "enable_compliance": "Ha engedélyezve van, szenzorokat hoz létre a díjcsomag-teljesítés %-hoz (ehhez szükségesek a fenti szolgáltatói sebességek) és a jitter statisztikákhoz.",
+          "fallback_to_closest": "Ha konkrét szerverrel együtt engedélyezve van, minden teszt először azzal a szerverrel próbálkozik. Ha az Ookla szerint nem érhető el, a teszt újrapróbálkozik a legközelebbi szerverrel.",
+          "auto_register_cards": "Ha engedélyezve van, a mellékelt irányítópult-kártyafájlok automatikusan a /config/www/ookla_speedtest mappába másolódnak, és Lovelace-erőforrásként regisztrálásra kerülnek. Ha le van tiltva, a kártyafájlok és az erőforrások eltávolításra kerülnek."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Kérjük, adjon meg egy érvényes numerikus szerverazonosítót",
+      "server_id": "Érvénytelen szerverazonosító lett kiválasztva",
+      "source_ip": "Kérjük, adjon meg egy érvényes IP-címet"
+    },
+    "abort": {
+      "single_instance_allowed": "Csak egyetlen példány engedélyezett."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest beállítások",
+        "description": "Frissítse az Ookla Speedtest konfigurációját. A módosítások újratöltik az integrációt.",
+        "data": {
+          "server_id": "Speedtest-szerver",
+          "manual_server_id": "Kézi szerverazonosító",
+          "manual": "Kézi mód",
+          "source_interface": "Forrás hálózati interfész",
+          "source_ip": "Forrás IP-cím",
+          "scan_interval": "Mérési időköz",
+          "start_time": "Kezdési időpont",
+          "isp_dl_speed": "Szolgáltatói letöltési sebesség (Mbit/s)",
+          "isp_ul_speed": "Szolgáltatói feltöltési sebesség (Mbit/s)",
+          "enable_latency": "Részletes késleltetési szenzorok engedélyezése",
+          "enable_compliance": "Stabilitási és díjcsomag-teljesítési szenzorok engedélyezése",
+          "fallback_to_closest": "Visszalépés a legközelebbi szerverre",
+          "auto_register_cards": "Lovelace-kártyák telepítése és regisztrálása"
+        },
+        "data_description": {
+          "server_id": "Válassza ki a teszteléshez használt szervert. A „Closest Server” automatikusan a legközelebbi szervert választja ki. A szerverek távolság szerint vannak rendezve.",
+          "manual_server_id": "Adjon meg egy konkrét szerverazonosító számot (csak akkor használatos, ha fent a „Manual Server ID” van kiválasztva). Szerverazonosítókat a speedtest.net/servers oldalon talál.",
+          "manual": "Ha engedélyezve van, a sebességtesztek csak akkor futnak le, amikor kézzel indítják őket a „run_speedtest” szolgáltatással. Ha le van tiltva, a tesztek automatikusan futnak a mérési időköz alapján.",
+          "source_interface": "Opcionális: A tesztek kötése egy adott hálózati interfész nevéhez, például eth0 vagy wlan0.",
+          "source_ip": "Opcionális: A tesztek kötése egy adott helyi forrás IP-címhez, például 192.168.1.10.",
+          "scan_interval": "Milyen gyakran fussanak le automatikusan a sebességtesztek. Az alapértelmezett 24 óra. Csak akkor érvényes, ha a kézi mód ki van kapcsolva. Az alacsonyabb értékek nagyobb sávszélességet használnak.",
+          "start_time": "Opcionális: Az ütemezés igazítására szolgáló időpont (pl. „14:00”). Ha meg van adva, az első teszt ebben az időpontban fut le, majd ezt követően minden mérési időközben. Hasznos az „órára pontosan minden órában” beállításhoz (állítsa 00:00-ra és 1 órás időközre).",
+          "isp_dl_speed": "Opcionális: Az internetszolgáltatója által garantált/névleges letöltési sebesség. A „Díjcsomag-teljesítés %” kiszámításához használatos.",
+          "isp_ul_speed": "Opcionális: Az internetszolgáltatója által garantált/névleges feltöltési sebesség. A „Díjcsomag-teljesítés %” kiszámításához használatos.",
+          "enable_latency": "Ha engedélyezve van, további szenzorokat hoz létre a ping, letöltés és feltöltés részletes késleltetési statisztikáihoz (min/max/iqm).",
+          "enable_compliance": "Ha engedélyezve van, szenzorokat hoz létre a díjcsomag-teljesítés %-hoz (ehhez szükségesek a fenti szolgáltatói sebességek) és a jitter statisztikákhoz.",
+          "fallback_to_closest": "Ha konkrét szerverrel együtt engedélyezve van, minden teszt először azzal a szerverrel próbálkozik. Ha az Ookla szerint nem érhető el, a teszt újrapróbálkozik a legközelebbi szerverrel.",
+          "auto_register_cards": "Ha engedélyezve van, a mellékelt irányítópult-kártyafájlok automatikusan a /config/www/ookla_speedtest mappába másolódnak, és Lovelace-erőforrásként regisztrálásra kerülnek. Ha le van tiltva, a kártyafájlok és az erőforrások eltávolításra kerülnek."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Kérjük, adjon meg egy érvényes numerikus szerverazonosítót",
+      "server_id": "Érvénytelen szerverazonosító lett kiválasztva",
+      "source_ip": "Kérjük, adjon meg egy érvényes IP-címet"
+    }
+  }
+}

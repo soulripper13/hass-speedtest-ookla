@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfigurer Ookla Speedtest",
+        "description": "Konfigurer Ookla Speedtest-integrationen til at overvåge din internetforbindelses hastighed.",
+        "data": {
+          "server_id": "Speedtest-server",
+          "manual_server_id": "Manuelt server-ID",
+          "manual": "Manuel tilstand",
+          "source_interface": "Kildegrænseflade",
+          "source_ip": "Kilde-IP-adresse",
+          "scan_interval": "Scanningsinterval",
+          "start_time": "Starttidspunkt",
+          "isp_dl_speed": "Udbyderens downloadhastighed (Mbit/s)",
+          "isp_ul_speed": "Udbyderens uploadhastighed (Mbit/s)",
+          "enable_latency": "Aktivér udvidede latenstidssensorer",
+          "enable_compliance": "Aktivér stabilitets- og overholdelsessensorer",
+          "fallback_to_closest": "Fald tilbage til nærmeste server",
+          "auto_register_cards": "Installer og registrer Lovelace-kort"
+        },
+        "data_description": {
+          "server_id": "Vælg, hvilken server der skal testes imod. 'Closest Server' vælger automatisk den nærmeste server. Servere er sorteret efter afstand.",
+          "manual_server_id": "Indtast et specifikt server-ID-nummer (bruges kun, hvis 'Manual Server ID' er valgt ovenfor). Find server-ID'er på speedtest.net/servers.",
+          "manual": "Når aktiveret, kører hastighedstest kun, når de udløses manuelt via tjenesten 'run_speedtest'. Når deaktiveret, kører test automatisk baseret på scanningsintervallet.",
+          "source_interface": "Valgfrit: bind test til et specifikt netværksgrænsefladenavn, såsom eth0 eller wlan0.",
+          "source_ip": "Valgfrit: bind test til en specifik lokal kilde-IP-adresse, såsom 192.168.1.10.",
+          "scan_interval": "Hvor ofte hastighedstest skal køres automatisk. Standard er 24 timer. Gælder kun, når Manuel tilstand er deaktiveret. Lavere værdier bruger mere båndbredde.",
+          "start_time": "Valgfrit: tidspunkt at tilpasse tidsplanen til (f.eks. '14:00'). Hvis angivet, kører den første test på dette tidspunkt og derefter hvert 'Scanningsinterval'. Nyttigt til 'hver hel time' (indstil 00:00 og interval 1 time).",
+          "isp_dl_speed": "Valgfrit: din aftalte downloadhastighed fra din internetudbyder. Bruges til at beregne 'Abonnementsopfyldelse %'.",
+          "isp_ul_speed": "Valgfrit: din aftalte uploadhastighed fra din internetudbyder. Bruges til at beregne 'Abonnementsopfyldelse %'.",
+          "enable_latency": "Hvis aktiveret, oprettes yderligere sensorer for detaljeret latenstidsstatistik (min/max/iqm) for Ping, Download og Upload.",
+          "enable_compliance": "Hvis aktiveret, oprettes sensorer for Abonnementsopfyldelse % (kræver udbyderhastighederne ovenfor) og jitter-statistik.",
+          "fallback_to_closest": "Når aktiveret med en specifik server, forsøger hver test den server først. Hvis Ookla melder den utilgængelig, prøver testen igen med den nærmeste server.",
+          "auto_register_cards": "Når aktiveret, kopieres medfølgende dashboardkortfiler automatisk til /config/www/ookla_speedtest og registreres som Lovelace-dashboardressourcer. Når deaktiveret, fjernes kortfilerne og ressourcerne."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Indtast venligst et gyldigt numerisk server-ID",
+      "server_id": "Ugyldigt server-ID valgt",
+      "source_ip": "Indtast venligst en gyldig IP-adresse"
+    },
+    "abort": {
+      "single_instance_allowed": "Kun én instans er tilladt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Ookla Speedtest",
+        "description": "Opdater din Ookla Speedtest-konfiguration. Ændringer genindlæser integrationen.",
+        "data": {
+          "server_id": "Speedtest-server",
+          "manual_server_id": "Manuelt server-ID",
+          "manual": "Manuel tilstand",
+          "source_interface": "Kildegrænseflade",
+          "source_ip": "Kilde-IP-adresse",
+          "scan_interval": "Scanningsinterval",
+          "start_time": "Starttidspunkt",
+          "isp_dl_speed": "Udbyderens downloadhastighed (Mbit/s)",
+          "isp_ul_speed": "Udbyderens uploadhastighed (Mbit/s)",
+          "enable_latency": "Aktivér udvidede latenstidssensorer",
+          "enable_compliance": "Aktivér stabilitets- og overholdelsessensorer",
+          "fallback_to_closest": "Fald tilbage til nærmeste server",
+          "auto_register_cards": "Installer og registrer Lovelace-kort"
+        },
+        "data_description": {
+          "server_id": "Vælg, hvilken server der skal testes imod. 'Closest Server' vælger automatisk den nærmeste server. Servere er sorteret efter afstand.",
+          "manual_server_id": "Indtast et specifikt server-ID-nummer (bruges kun, hvis 'Manual Server ID' er valgt ovenfor). Find server-ID'er på speedtest.net/servers.",
+          "manual": "Når aktiveret, kører hastighedstest kun, når de udløses manuelt via tjenesten 'run_speedtest'. Når deaktiveret, kører test automatisk baseret på scanningsintervallet.",
+          "source_interface": "Valgfrit: bind test til et specifikt netværksgrænsefladenavn, såsom eth0 eller wlan0.",
+          "source_ip": "Valgfrit: bind test til en specifik lokal kilde-IP-adresse, såsom 192.168.1.10.",
+          "scan_interval": "Hvor ofte hastighedstest skal køres automatisk. Standard er 24 timer. Gælder kun, når Manuel tilstand er deaktiveret. Lavere værdier bruger mere båndbredde.",
+          "start_time": "Valgfrit: tidspunkt at tilpasse tidsplanen til (f.eks. '14:00'). Hvis angivet, kører den første test på dette tidspunkt og derefter hvert 'Scanningsinterval'. Nyttigt til 'hver hel time' (indstil 00:00 og interval 1 time).",
+          "isp_dl_speed": "Valgfrit: din aftalte downloadhastighed fra din internetudbyder. Bruges til at beregne 'Abonnementsopfyldelse %'.",
+          "isp_ul_speed": "Valgfrit: din aftalte uploadhastighed fra din internetudbyder. Bruges til at beregne 'Abonnementsopfyldelse %'.",
+          "enable_latency": "Hvis aktiveret, oprettes yderligere sensorer for detaljeret latenstidsstatistik (min/max/iqm) for Ping, Download og Upload.",
+          "enable_compliance": "Hvis aktiveret, oprettes sensorer for Abonnementsopfyldelse % (kræver udbyderhastighederne ovenfor) og jitter-statistik.",
+          "fallback_to_closest": "Når aktiveret med en specifik server, forsøger hver test den server først. Hvis Ookla melder den utilgængelig, prøver testen igen med den nærmeste server.",
+          "auto_register_cards": "Når aktiveret, kopieres medfølgende dashboardkortfiler automatisk til /config/www/ookla_speedtest og registreres som Lovelace-dashboardressourcer. Når deaktiveret, fjernes kortfilerne og ressourcerne."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Indtast venligst et gyldigt numerisk server-ID",
+      "server_id": "Ugyldigt server-ID valgt",
+      "source_ip": "Indtast venligst en gyldig IP-adresse"
+    }
+  }
+}

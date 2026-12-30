@@ -1,3 +1,12 @@
+# v3.2.1
+
+This release expands localization across both the integration UI and the Lovelace cards to 26 Home Assistant languages.
+
+## Highlights
+
+- **Expanded Integration Translations**: Completed `es`, `fr`, `it`, and `nl` (previously partial) and added 20 new translations (`ar`, `cs`, `da`, `el`, `fi`, `he`, `hu`, `ja`, `ko`, `nb`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sv`, `tr`, `uk`, `zh-Hans`, `zh-Hant`) matching all 63 keys in `en.json`.
+- **Expanded Card Translations**: Added the same 24 languages to `ookla-speedtest-card-i18n.js` so all five bundled Lovelace cards automatically follow the user's Home Assistant language and decimal formatting.
+
 # v3.2.0
 
 This release improves multi-instance reliability, adds card internationalization and complete German translations, and handles Ookla CLI rate limits more gracefully (#47, #49, #50, #51, #52).

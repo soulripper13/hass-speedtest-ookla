@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ookla Speedtest 구성",
+        "description": "인터넷 연결 속도를 모니터링하기 위해 Ookla Speedtest 통합을 설정합니다.",
+        "data": {
+          "server_id": "Speedtest 서버",
+          "manual_server_id": "수동 서버 ID",
+          "manual": "수동 모드",
+          "source_interface": "원본 인터페이스",
+          "source_ip": "원본 IP 주소",
+          "scan_interval": "스캔 간격",
+          "start_time": "시작 시간",
+          "isp_dl_speed": "ISP 다운로드 속도 (Mbit/s)",
+          "isp_ul_speed": "ISP 업로드 속도 (Mbit/s)",
+          "enable_latency": "확장 지연 시간 센서 활성화",
+          "enable_compliance": "안정성 및 요금제 준수율 센서 활성화",
+          "fallback_to_closest": "가장 가까운 서버로 폴백",
+          "auto_register_cards": "Lovelace 카드 설치 및 등록"
+        },
+        "data_description": {
+          "server_id": "테스트할 서버를 선택하세요. 'Closest Server'는 가장 가까운 서버를 자동으로 선택합니다. 서버는 거리순으로 정렬됩니다.",
+          "manual_server_id": "특정 서버 ID 번호를 입력하세요(위에서 'Manual Server ID'를 선택한 경우에만 사용됨). 서버 ID는 speedtest.net/servers에서 확인할 수 있습니다.",
+          "manual": "활성화하면 'run_speedtest' 서비스를 통해 수동으로 트리거할 때만 속도 테스트가 실행됩니다. 비활성화하면 스캔 간격에 따라 자동으로 테스트가 실행됩니다.",
+          "source_interface": "선택 사항: eth0 또는 wlan0과 같은 특정 네트워크 인터페이스 이름에 테스트를 바인딩합니다.",
+          "source_ip": "선택 사항: 192.168.1.10과 같은 특정 로컬 원본 IP 주소에 테스트를 바인딩합니다.",
+          "scan_interval": "속도 테스트를 자동으로 실행할 빈도입니다. 기본값은 24시간입니다. 수동 모드가 비활성화된 경우에만 적용됩니다. 값이 낮을수록 더 많은 대역폭을 사용합니다.",
+          "start_time": "선택 사항: 일정을 맞출 시간(예: '14:00'). 설정하면 첫 번째 테스트가 이 시간에 실행된 후 매 '스캔 간격'마다 실행됩니다. '매시 정각' 실행에 유용합니다(00:00 및 1시간 간격 설정).",
+          "isp_dl_speed": "선택 사항: ISP에서 제공하는 정격 다운로드 속도입니다. '요금제 준수율 %'를 계산하는 데 사용됩니다.",
+          "isp_ul_speed": "선택 사항: ISP에서 제공하는 정격 업로드 속도입니다. '요금제 준수율 %'를 계산하는 데 사용됩니다.",
+          "enable_latency": "활성화하면 Ping, 다운로드 및 업로드에 대한 세부 지연 시간 통계(최소/최대/iqm)용 추가 센서를 생성합니다.",
+          "enable_compliance": "활성화하면 요금제 준수율 %(위 ISP 속도 필요) 및 지터 통계용 센서를 생성합니다.",
+          "fallback_to_closest": "특정 서버와 함께 활성화하면 각 테스트가 먼저 해당 서버를 시도합니다. Ookla가 해당 서버를 사용할 수 없다고 보고하면 가장 가까운 서버를 사용하여 다시 시도합니다.",
+          "auto_register_cards": "활성화하면 포함된 대시보드 카드 파일이 /config/www/ookla_speedtest에 자동으로 복사되고 Lovelace 대시보드 리소스로 등록됩니다. 비활성화하면 카드 파일과 리소스가 제거됩니다."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "유효한 숫자 서버 ID를 입력하세요",
+      "server_id": "잘못된 서버 ID가 선택되었습니다",
+      "source_ip": "유효한 IP 주소를 입력하세요"
+    },
+    "abort": {
+      "single_instance_allowed": "단일 인스턴스만 허용됩니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ookla Speedtest 옵션",
+        "description": "Ookla Speedtest 구성을 업데이트합니다. 변경 사항을 적용하면 통합이 다시 로드됩니다.",
+        "data": {
+          "server_id": "Speedtest 서버",
+          "manual_server_id": "수동 서버 ID",
+          "manual": "수동 모드",
+          "source_interface": "원본 인터페이스",
+          "source_ip": "원본 IP 주소",
+          "scan_interval": "스캔 간격",
+          "start_time": "시작 시간",
+          "isp_dl_speed": "ISP 다운로드 속도 (Mbit/s)",
+          "isp_ul_speed": "ISP 업로드 속도 (Mbit/s)",
+          "enable_latency": "확장 지연 시간 센서 활성화",
+          "enable_compliance": "안정성 및 요금제 준수율 센서 활성화",
+          "fallback_to_closest": "가장 가까운 서버로 폴백",
+          "auto_register_cards": "Lovelace 카드 설치 및 등록"
+        },
+        "data_description": {
+          "server_id": "테스트할 서버를 선택하세요. 'Closest Server'는 가장 가까운 서버를 자동으로 선택합니다. 서버는 거리순으로 정렬됩니다.",
+          "manual_server_id": "특정 서버 ID 번호를 입력하세요(위에서 'Manual Server ID'를 선택한 경우에만 사용됨). 서버 ID는 speedtest.net/servers에서 확인할 수 있습니다.",
+          "manual": "활성화하면 'run_speedtest' 서비스를 통해 수동으로 트리거할 때만 속도 테스트가 실행됩니다. 비활성화하면 스캔 간격에 따라 자동으로 테스트가 실행됩니다.",
+          "source_interface": "선택 사항: eth0 또는 wlan0과 같은 특정 네트워크 인터페이스 이름에 테스트를 바인딩합니다.",
+          "source_ip": "선택 사항: 192.168.1.10과 같은 특정 로컬 원본 IP 주소에 테스트를 바인딩합니다.",
+          "scan_interval": "속도 테스트를 자동으로 실행할 빈도입니다. 기본값은 24시간입니다. 수동 모드가 비활성화된 경우에만 적용됩니다. 값이 낮을수록 더 많은 대역폭을 사용합니다.",
+          "start_time": "선택 사항: 일정을 맞출 시간(예: '14:00'). 설정하면 첫 번째 테스트가 이 시간에 실행된 후 매 '스캔 간격'마다 실행됩니다. '매시 정각' 실행에 유용합니다(00:00 및 1시간 간격 설정).",
+          "isp_dl_speed": "선택 사항: ISP에서 제공하는 정격 다운로드 속도입니다. '요금제 준수율 %'를 계산하는 데 사용됩니다.",
+          "isp_ul_speed": "선택 사항: ISP에서 제공하는 정격 업로드 속도입니다. '요금제 준수율 %'를 계산하는 데 사용됩니다.",
+          "enable_latency": "활성화하면 Ping, 다운로드 및 업로드에 대한 세부 지연 시간 통계(최소/최대/iqm)용 추가 센서를 생성합니다.",
+          "enable_compliance": "활성화하면 요금제 준수율 %(위 ISP 속도 필요) 및 지터 통계용 센서를 생성합니다.",
+          "fallback_to_closest": "특정 서버와 함께 활성화하면 각 테스트가 먼저 해당 서버를 시도합니다. Ookla가 해당 서버를 사용할 수 없다고 보고하면 가장 가까운 서버를 사용하여 다시 시도합니다.",
+          "auto_register_cards": "활성화하면 포함된 대시보드 카드 파일이 /config/www/ookla_speedtest에 자동으로 복사되고 Lovelace 대시보드 리소스로 등록됩니다. 비활성화하면 카드 파일과 리소스가 제거됩니다."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "유효한 숫자 서버 ID를 입력하세요",
+      "server_id": "잘못된 서버 ID가 선택되었습니다",
+      "source_ip": "유효한 IP 주소를 입력하세요"
+    }
+  }
+}

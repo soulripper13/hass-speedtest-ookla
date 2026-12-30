@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nastavení Ookla Speedtest",
+        "description": "Nastavte integraci Ookla Speedtest pro sledování rychlosti vašeho internetového připojení.",
+        "data": {
+          "server_id": "Server Speedtest",
+          "manual_server_id": "Ruční ID serveru",
+          "manual": "Ruční režim",
+          "source_interface": "Zdrojové rozhraní",
+          "source_ip": "Zdrojová IP adresa",
+          "scan_interval": "Interval kontroly",
+          "start_time": "Čas zahájení",
+          "isp_dl_speed": "Rychlost stahování od ISP (Mbit/s)",
+          "isp_ul_speed": "Rychlost nahrávání od ISP (Mbit/s)",
+          "enable_latency": "Povolit rozšířené senzory latence",
+          "enable_compliance": "Povolit senzory stability a plnění tarifu",
+          "fallback_to_closest": "Přepnout na nejbližší server",
+          "auto_register_cards": "Nainstalovat a zaregistrovat karty Lovelace"
+        },
+        "data_description": {
+          "server_id": "Vyberte server, vůči kterému se má testovat. „Closest Server“ automaticky vybere nejbližší server. Servery jsou seřazeny podle vzdálenosti.",
+          "manual_server_id": "Zadejte konkrétní číselné ID serveru (použije se pouze tehdy, je-li výše vybráno „Manual Server ID“). ID serverů najdete na speedtest.net/servers.",
+          "manual": "Pokud je povoleno, testy rychlosti se spustí pouze při ručním vyvolání přes službu „run_speedtest“. Pokud je zakázáno, testy se spouštějí automaticky podle intervalu kontroly.",
+          "source_interface": "Volitelné: přiřadí testy ke konkrétnímu názvu síťového rozhraní, například eth0 nebo wlan0.",
+          "source_ip": "Volitelné: přiřadí testy ke konkrétní místní zdrojové IP adrese, například 192.168.1.10.",
+          "scan_interval": "Jak často automaticky spouštět testy rychlosti. Výchozí hodnota je 24 hodin. Platí pouze při vypnutém Ručním režimu. Nižší hodnoty spotřebují více přenesených dat.",
+          "start_time": "Volitelné: čas pro zarovnání plánu (např. „14:00“). Je-li nastaveno, první test proběhne v tento čas a následně po každém „Intervalu kontroly“. Užitečné pro „každou celou hodinu“ (nastavte 00:00 a interval 1 hodina).",
+          "isp_dl_speed": "Volitelné: smluvní rychlost stahování od vašeho ISP. Používá se pro výpočet „% plnění tarifu“.",
+          "isp_ul_speed": "Volitelné: smluvní rychlost nahrávání od vašeho ISP. Používá se pro výpočet „% plnění tarifu“.",
+          "enable_latency": "Pokud je povoleno, vytvoří další senzory pro podrobné statistiky latence (min/max/iqm) pro ping, stahování a nahrávání.",
+          "enable_compliance": "Pokud je povoleno, vytvoří senzory pro % plnění tarifu (vyžaduje výše uvedené rychlosti ISP) a statistiky jitteru.",
+          "fallback_to_closest": "Pokud je povoleno s konkrétním serverem, každý test nejprve zkusí tento server. Pokud Ookla nahlásí, že není dostupný, test se zopakuje s nejbližším serverem.",
+          "auto_register_cards": "Pokud je povoleno, přibalené soubory karet přehledu se automaticky zkopírují do /config/www/ookla_speedtest a zaregistrují jako zdroje přehledu Lovelace. Pokud je zakázáno, soubory karet a zdroje se odstraní."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Zadejte prosím platné číselné ID serveru",
+      "server_id": "Vybráno neplatné ID serveru",
+      "source_ip": "Zadejte prosím platnou IP adresu"
+    },
+    "abort": {
+      "single_instance_allowed": "Povolena je pouze jedna instance."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Ookla Speedtest",
+        "description": "Aktualizujte nastavení Ookla Speedtest. Změny znovu načtou integraci.",
+        "data": {
+          "server_id": "Server Speedtest",
+          "manual_server_id": "Ruční ID serveru",
+          "manual": "Ruční režim",
+          "source_interface": "Zdrojové rozhraní",
+          "source_ip": "Zdrojová IP adresa",
+          "scan_interval": "Interval kontroly",
+          "start_time": "Čas zahájení",
+          "isp_dl_speed": "Rychlost stahování od ISP (Mbit/s)",
+          "isp_ul_speed": "Rychlost nahrávání od ISP (Mbit/s)",
+          "enable_latency": "Povolit rozšířené senzory latence",
+          "enable_compliance": "Povolit senzory stability a plnění tarifu",
+          "fallback_to_closest": "Přepnout na nejbližší server",
+          "auto_register_cards": "Nainstalovat a zaregistrovat karty Lovelace"
+        },
+        "data_description": {
+          "server_id": "Vyberte server, vůči kterému se má testovat. „Closest Server“ automaticky vybere nejbližší server. Servery jsou seřazeny podle vzdálenosti.",
+          "manual_server_id": "Zadejte konkrétní číselné ID serveru (použije se pouze tehdy, je-li výše vybráno „Manual Server ID“). ID serverů najdete na speedtest.net/servers.",
+          "manual": "Pokud je povoleno, testy rychlosti se spustí pouze při ručním vyvolání přes službu „run_speedtest“. Pokud je zakázáno, testy se spouštějí automaticky podle intervalu kontroly.",
+          "source_interface": "Volitelné: přiřadí testy ke konkrétnímu názvu síťového rozhraní, například eth0 nebo wlan0.",
+          "source_ip": "Volitelné: přiřadí testy ke konkrétní místní zdrojové IP adrese, například 192.168.1.10.",
+          "scan_interval": "Jak často automaticky spouštět testy rychlosti. Výchozí hodnota je 24 hodin. Platí pouze při vypnutém Ručním režimu. Nižší hodnoty spotřebují více přenesených dat.",
+          "start_time": "Volitelné: čas pro zarovnání plánu (např. „14:00“). Je-li nastaveno, první test proběhne v tento čas a následně po každém „Intervalu kontroly“. Užitečné pro „každou celou hodinu“ (nastavte 00:00 a interval 1 hodina).",
+          "isp_dl_speed": "Volitelné: smluvní rychlost stahování od vašeho ISP. Používá se pro výpočet „% plnění tarifu“.",
+          "isp_ul_speed": "Volitelné: smluvní rychlost nahrávání od vašeho ISP. Používá se pro výpočet „% plnění tarifu“.",
+          "enable_latency": "Pokud je povoleno, vytvoří další senzory pro podrobné statistiky latence (min/max/iqm) pro ping, stahování a nahrávání.",
+          "enable_compliance": "Pokud je povoleno, vytvoří senzory pro % plnění tarifu (vyžaduje výše uvedené rychlosti ISP) a statistiky jitteru.",
+          "fallback_to_closest": "Pokud je povoleno s konkrétním serverem, každý test nejprve zkusí tento server. Pokud Ookla nahlásí, že není dostupný, test se zopakuje s nejbližším serverem.",
+          "auto_register_cards": "Pokud je povoleno, přibalené soubory karet přehledu se automaticky zkopírují do /config/www/ookla_speedtest a zaregistrují jako zdroje přehledu Lovelace. Pokud je zakázáno, soubory karet a zdroje se odstraní."
+        }
+      }
+    },
+    "error": {
+      "manual_server_id": "Zadejte prosím platné číselné ID serveru",
+      "server_id": "Vybráno neplatné ID serveru",
+      "source_ip": "Zadejte prosím platnou IP adresu"
+    }
+  }
+}
